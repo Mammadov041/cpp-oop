@@ -1,0 +1,54 @@
+#include <iostream>
+
+using namespace std;
+
+/*
+	Smart Pointer
+	1. auto_ptr     => bir pointer bir addresse nezared edir. yeni bir addrese birden cox pointer nezaret ede bilmez
+						(Ikinci bir pointere vermek istedikde Deyer move edilir)
+
+	2. unique_ptr   => bir pointer bir addresse nezared edir. yeni bir addrese birden cox pointer nezaret ede bilmez
+						(Ikinci pointere vermk istedikde error verir) (Anaq Ashkar formada Move constructora muraciet ede bilerik)
+
+	3. shared_ptr   => oz daxilinde bir counter var. bir addresse birden cox pointer nezaret ede bilir
+
+	4. weak_ptr     =>
+
+
+*/
+
+
+void myDelete(shared_ptr<string> ptr)
+{
+	cout << "in Function: " << ptr << endl;
+	ptr.reset();
+}
+
+
+
+int main()
+{
+	///* shared_ptr */
+	//string* pr = new string("Ilkin");
+	//shared_ptr<string> name(pr);
+	///*shared_ptr<string> ptr = name;
+	//ptr.reset();
+	//name.reset();
+
+	//cout << name << endl;
+	//cout << ptr<< endl;*/
+
+	//Foo(name);
+
+	
+	//shared_ptr<string*> name(new string*(new string("Huseyn")));
+
+	//shared_ptr<string>* names = new shared_ptr<string>[3];
+
+
+	// example
+	shared_ptr<string> name(new string("Rvshen"));
+	cout << "in Main Before function: "<<  name << endl;
+	myDelete(name);
+	cout << "in Main After Function: "<<  name << endl;
+}

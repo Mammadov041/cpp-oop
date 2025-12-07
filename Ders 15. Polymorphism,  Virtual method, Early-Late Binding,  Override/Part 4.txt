@@ -1,0 +1,81 @@
+#include <iostream>
+#include<vector>
+#include<cassert>
+using namespace std;
+
+
+/*
+	1. Polymorphsm
+	2. Virtual method
+	3. upCasting, downCasting
+	4. final (seald class)
+*/
+// ---------------------------------------------
+// 1. Polymorphsm   => Bir funksiyanin ishlenme yerine gore ozunu ferqli formada aparmasi
+	// inheritence
+	// Virtual method
+
+class Animal
+{
+protected:
+	string _name;
+	Animal(string name):_name(name) {}
+public:
+	string GetName() { return _name; }
+	virtual void Sound() { cout << "???????????????????" << endl; }
+};
+
+class Dog :public Animal
+{
+public:
+	Dog(string name) :Animal(name) {}
+	void Sound() override { cout << "Hav Hav Hav" << endl; }
+};
+
+class Cat :public Animal
+{
+public:
+	Cat(string name) :Animal(name) {}
+	void Sound() override { cout << "Mouwww Mouwwwww Mouwwwww" << endl; }
+};
+
+
+
+
+
+int main()
+{
+	
+	//Animal** arr = new Animal * [5];
+	//arr[0] = new Dog("Lucy");
+	//arr[1] = new Cat("Xoxan");
+	//arr[2] = new Cat("Mestan");
+	//arr[3] = new Dog("Jeckkkkkkkkkkk");
+	//arr[4] = new Cat("Leo");
+
+	// arr[3]->Sound();
+	// arr[4]->Sound();
+	// arr[2]->Sound();
+	// arr[1]->Sound();
+
+	vector<Animal*> list;
+	list.push_back(new Dog("Lucy"));
+	list.push_back(new Cat("Xoxan"));
+	list.push_back(new Cat("Mestan"));
+	list.push_back(new Dog("Jeckkkkkkkkkkk"));
+	list.push_back(new Cat("Leo"));
+
+
+	//for (size_t i = 0; i < list.size(); i++)
+	//{
+	//	cout << list[i]->GetName() <<"     ";
+	//	list[i]->Sound();
+	//}
+
+	for (auto i : list)
+	{
+		cout << i->GetName() << "             ";
+		i->Sound();
+		
+	}
+}

@@ -1,0 +1,72 @@
+
+#include <iostream>
+using namespace std;
+
+/*
+
+4. Delegate of constructor
+
+6. Dynamic Object and Dynmaic Memmber
+*/
+//4. Delegate of constructor  => kod tekrarinin qarshisini almaq ucundur. Eyer bir constructor daxilindeki kodlarik boyuk ekseriyyeti diger kostructor ile eynidirse istifade ede bilerik
+class Student {
+	char* _name;
+	char* _surname;
+	char* _email;
+	int _age;
+public:
+	Student()
+	{
+		_name = nullptr;
+		_surname = nullptr;
+		_email = nullptr;
+		_age = 0;
+	}
+
+	Student(char* name) : Student()
+	{
+		_name = name;
+	}
+
+	Student(int age) : Student()
+	{
+		_age = age;
+	}
+
+	Student(char* name, int age): Student(age)
+	{
+		_name = name;	
+	}
+	Student(char* name,char*surname,char*email, int age) : Student(name, age)
+	{
+		_email = email;
+		_surname = surname;
+	}
+
+	// inline Method
+	inline void Print()
+	{
+		cout << "Name: " << (_name != NULL ? _name : "NULL") << endl;
+		cout << "Age: " << _age << endl;
+	}
+
+
+	// Destructor => object silinen zaman aftomatiq olaraq ishe dushen funksiya
+	~Student()
+	{
+		cout << "Salam des" << endl;
+		if (_name != NULL)
+			delete[] _name;
+	}
+};
+
+
+int main()
+{
+
+	Student* s1 = new Student(new char[] {"Ilkin"}, 15);
+	s1->Print();
+
+
+}
+

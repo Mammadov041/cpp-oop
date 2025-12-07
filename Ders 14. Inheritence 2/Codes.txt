@@ -1,0 +1,260 @@
+
+#include <iostream>
+#include<cassert>
+using namespace std;
+
+//class A {
+//public:
+//	int value;
+//	A() { cout << "A\n"; }
+//	A(int a): value(a) { cout << "A int\n"; }
+//	~A() { cout << "A des\n"; }
+//};
+//
+//class B :virtual public A {
+//public:
+//	B() { cout << "B\n"; }
+//	B(int a) :A(a) {
+//		value = a;
+//		
+//		cout << "B int\n"; }
+//	~B() { cout << "B des\n"; }
+//};
+//
+//class C :virtual public A {
+//public:
+//	C() { cout << "C\n"; }
+//	C(int a) :A(a) { cout << "C int\n"; }
+//	~C() { cout << "C des\n"; }
+//};
+//
+//
+//class D : public B, public C
+//{
+//public:
+//	D(int a): B(a), C(a){}
+//
+//};
+//
+//void main()
+//{
+//	D obj(10);
+//	cout << obj.value << endl;
+//}
+
+////# ---------------------------------------------------------------------------
+//
+//class Elektronic
+//{
+//
+//};
+//
+//
+//
+//class Printer :virtual public Elektronic
+//{
+//
+//};
+//
+//class Scaner :virtual public Elektronic
+//{
+//
+//};
+//
+//
+//class Camera : public Printer, public Scaner
+//{
+//
+//};
+//
+//
+//
+///*
+//* // Butun encapsulation princips  qaydaralina riayet edin
+//	Messagetext => Text, FromName, ToName, SendMessage->Methodu
+//		SMS     => number,  SendMessage->Methodu
+//		Email   => EmailAddress  ,  SendMessage->Methodu
+//
+//
+//		sms, email , Qeyd: send methodnunun parametrini enum ile qurun
+//	MessageService   => Send(ALl) => Method
+//
+//*/
+
+
+class MessageText
+{
+private:
+	string _fromName;
+	string _toName;
+	string _text;
+protected:
+	MessageText() {};
+	MessageText(string text, string fromName, string toName)
+	{
+		SetText(text);
+		SetFromName(fromName);
+		SetToName(toName);
+	};
+public:
+
+	// all Set Methods
+	void SetFromName(string fromName)
+	{
+		if (fromName.length() >= 3 && fromName.length() <= 15)
+		{
+			this->_fromName = fromName;
+			return;
+		}
+		assert(!"EROOOOOOR  FromName");
+	}
+	void SetToName(string toName)
+	{
+		if (toName.length() >= 3 && toName.length() <= 15)
+		{
+			this->_toName = toName;
+			return;
+		}
+		assert(!"EROOOOOOR  ToName");
+	}
+	void SetText(string text)
+	{
+		if (text.length() >= 1 && text.length() <= 1000)
+		{
+			this->_text = text;
+			return;
+		}
+		else if (text.length() == 0)
+		{
+			this->_text = "Bosh Message";
+			return;
+		}
+		assert(!"ERROOOOOOOOOOOOR  Text");
+	}
+
+
+	// All Get Methods
+	inline string GetFromName() { return _fromName; }
+	inline string GetToName() { return _toName; }
+	inline string GetText() { return _text; }
+
+
+	void SendMessage()
+	{
+		cout << "MessageText: " << _text << endl
+			<< "From By: " << _fromName << endl
+			<< "Send To: " << _toName << endl;
+	}
+};
+
+class SMS :virtual public MessageText
+{
+private:
+	string _number;
+public:
+	SMS() = default;
+	SMS(string number, string text, string fromName, string toName)
+		:MessageText(text, fromName, toName)
+	{
+		SetNumber(number);
+		SetFromName(fromName);
+		SetToName(toName);
+		SetText(text);
+	}
+
+
+	void SetNumber(string number)
+	{
+		if (number.find("+994") <= 14000000 && number.length() == 14)
+		{
+			_number = number;
+			return;
+		}
+		assert(!"ERROOOOOOOOOOOOR  NUMBER");
+	}
+	string GetNumber() { return _number; }
+
+	void SendMessageFromSms()
+	{
+		MessageText::SendMessage();
+		cout << "Send By Number: " << _number << endl;
+	}
+};
+
+class Email :virtual public MessageText
+{
+private:
+	string _email;
+public:
+	Email() = default;
+	Email(string email, string text, string fromName, string toName)
+		:MessageText(text, fromName, toName)
+	{
+		SetEmail(email);
+		SetFromName(fromName);
+		SetToName(toName);
+		SetText(text);
+	}
+
+
+	void SetEmail(string email)
+	{
+		if (email.find("@gmail.com") && email.length() >= 5)
+		{
+			_email = email;
+			return;
+		}
+		assert(!"ERROOOOOOOOOOOOR  Email");
+	}
+	string GetNumber() { return _email; }
+
+	void SendMessageFromEmail()
+	{
+		MessageText::SendMessage();
+		cout << "Send By Email: " << _email << endl;
+	}
+};
+
+enum SendMessageChoice{_All, _Sms, _Email};
+
+class MessageService: public SMS, public Email
+{
+public:
+	MessageService(string text, string fromName, string toName, string number, string email)
+		:SMS(number, text, fromName, toName), Email(email, text, fromName, toName)
+	{}
+
+	void Send(SendMessageChoice item)
+	{
+		switch (item)
+		{
+		case _All:
+			this->SendMessageFromSms();
+			this->SendMessageFromEmail();
+			break;
+		case _Sms:
+			this->SendMessageFromSms();
+			break;
+		case _Email:
+			this->SendMessageFromEmail();
+			break;
+		}
+	}
+
+};
+
+void main()
+{
+	//SMS s("+9940553413924", "Salam Necesen", "Cavid", "Orxan");
+	//s.SendMessageFromSms();
+
+	//Email e("cavid@gmail.com", "Salam Necesen", "Cavid", "Orxan");
+	//e.SendMessageFromEmail();
+
+
+	MessageService MS("Salam Necesen? Haradasan?", "Cavid", "Ibrahim", "+9940777777775", "Cavid@gmail.com");
+
+	MS.Send(_All);
+	MS.Send(_Sms);
+	MS.Send(_Email);
+}

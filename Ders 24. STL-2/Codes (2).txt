@@ -1,0 +1,140 @@
+#include <iostream>
+#include <list> // double linked list
+#include <forward_list> // single linked list
+#include <set> // set, MultiSet
+#include <map> // map, multiMap
+#include <string> 
+using namespace std;
+
+class Student
+{
+public:
+	string name, surname, email, group;
+	int age;
+	float avg;
+
+	Student(string name, string surname, string email, int age, string group, float avg)
+		: name(name), surname(surname), email(email), age(age), group(group), avg(avg) {}
+
+	void Show()
+	{
+		cout << name << " " << surname << " " << email << " " << age << " " << group << avg << endl;
+	}
+
+	string GetData()
+	{
+		string data = name + " " + surname + " " + email + " " + to_string(age) + " " + group + " " + to_string(avg) + "\n";
+		return data;
+	}
+};
+
+
+
+int main()
+{
+
+	/*
+	* Person class -> student class
+		name surname email age, group, avg
+
+	[1]  => Create and Append new Student
+	[2]  => Show All Students
+	[3]  => Delete Student for Key
+	[4]  => Delete student for email
+	[0]  => Exit
+
+
+
+	list<map<string, Student>>
+	*/
+	list<map<string, Student*>> students;
+
+	while (true)
+	{
+		string select;
+		cout << "Menudan Secim edin: ";
+		cin >> select;
+
+		if (select.compare("1") == 0)
+		{
+			string name, surname, email, group;
+			int age;
+			float avg;
+			cout << "Telebe datalari daxil edin: (name, surname, email, age, group, avg) ";
+			cin >> name;
+			cin >> surname;
+			cin >> email;
+			cin >> age;
+			cin >> group;
+			cin >> avg;
+			Student* st = new Student(name, surname, email, age, group, avg);
+			map<string, Student*> newSt;
+			newSt.insert({ email, st });
+
+			students.push_back(newSt);
+		}
+		else if (select.compare("2") == 0)
+		{
+			for (auto st : students)
+			{
+				for (auto item : st)
+				{
+					item.second->Show();
+				}
+			}
+
+		}
+		else if (select.compare("3") == 0)
+		{
+			string data;
+			cout << "Key daxil edin: ";
+			cin >> data;
+			bool isCheck = false;
+			for (auto st : students)
+			{
+				for (auto item : st)
+				{
+					if (item.first.compare(data) == 0)
+					{
+						students.remove(st);
+						isCheck = true;
+					}
+				}
+				if (isCheck) break;
+			}
+
+
+		}
+		else if (select.compare("4") == 0)
+		{
+			string data;
+			cout << "Email daxil edin: ";
+			cin >> data;
+			bool isCheck = false;
+			for (auto st : students)
+			{
+				for (auto item : st)
+				{
+					if (item.first.compare(data) == 0)
+					{
+						students.remove(st);
+						isCheck = true;
+					}
+				}
+				if (isCheck) break;
+			}
+		}
+		else if (select.compare("0") == 0)
+		{
+
+		}
+		else
+		{
+
+		}
+	}
+
+
+
+}
+

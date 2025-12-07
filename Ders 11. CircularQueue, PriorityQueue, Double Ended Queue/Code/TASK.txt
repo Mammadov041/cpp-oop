@@ -1,0 +1,81 @@
+
+#include <iostream>
+#include<queue>
+using namespace std;
+
+
+class Worker
+{
+private:
+	size_t _id;
+	string _name;
+	string _surname;
+	size_t  _paceCount;
+public:
+	Worker(string name, string surname, size_t count)
+	{
+		_id = rand() % 123541254;
+		_name = name;
+		_surname = surname;
+		_paceCount = count;
+	}
+
+	friend ostream& operator<<(ostream& os, const Worker& work);
+};
+ostream& operator<<(ostream& os, const Worker& work)
+{
+	for (size_t i = 0; i < work._paceCount; i++)
+		os << work._name << " => " << "[" << i + 1 << "]" << endl;
+	return os;
+}
+
+
+class Print
+{
+	string _name;
+	queue<Worker> _arr;
+public:
+	Print(string name)
+	{
+		_name = name;
+	}
+
+	void Append(Worker W)
+	{
+		_arr.push(W);
+	}
+
+	void Start()
+	{
+		int size = _arr.size();
+		for (size_t i = 0; i < size; i++)
+		{
+			cout << _arr.front() << endl;
+			_arr.pop();
+		}
+	}
+	
+};
+
+
+
+
+
+int main()
+{
+	srand(time(0));
+
+	Worker w1("Kenan", "Bendeliyev", 3);
+	Worker w3("Ilkin", "Hesenov", 5);
+	Worker w2("Ulvi", "Hesenov", 5);
+
+
+	Print p1("Genclik Mall");
+
+
+	p1.Append(w3);
+	p1.Append(w1);
+	p1.Append(w2);
+
+	p1.Start();
+}

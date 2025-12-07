@@ -1,0 +1,20 @@
+// OOP => Object-oriented programming
+
+// OOP => Ozunde 4 esas prinsipi birleshdiren Object yonumlu pradiqmadir.
+
+
+// 1. Encapsulation  => Fieldlerin qorumaya alinmasi. (get and set) methodlari vasitesi ile dolayi olaraq field-e catiriq
+// 2. Inheritence    => (toreme) Bir class-in diger class-dan toreyerek onun field ve methodlarini ozune goturmesi
+// 3. Polymorphism   => Bir funksiyanin ishlenme yerine gore ozunu ferqli-ferqli aparmasi
+// 4. Abstraction    => (Mucerred)  Objecti yaradila bilmeyen class
+
+
+// class   => ozunde birnece data saxlayan ozuda bir data type-dir. (Sablon)
+// object  => Class-dan yaranan datalar
+
+
+
+// class   => Default olaraq private-dir
+// struct  => Default olaraq public-dir
+// ------------------------------------------------------------------------------
+// ------------------------------------------------------------------------------

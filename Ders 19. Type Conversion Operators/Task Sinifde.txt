@@ -1,0 +1,12 @@
+// --------------------------------------------------------------------------------------------------------------------------
+// Product classi olmalidir Abstract class
+	// 5 Ferqli Class toredin (butu classlarda Show methodu olsun Classin Adini ekrana cixaran)
+
+
+// Main-de
+	// Praduct ** array yaradib daxilinde 20 dene muxterif praductlar saxlayirsiniz
+
+
+
+// Ele bir template function yazinki parametr olaraq verilmish praduct ** arrayindeki yene
+	// parametr olaraq verilmish type-daki elementleri yeni bir arraye yixib return elesin

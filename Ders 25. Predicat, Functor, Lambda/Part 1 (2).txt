@@ -1,0 +1,55 @@
+#include <iostream>
+#include <list>
+#include <map>
+#include <set>
+#include <string>
+#include <algorithm> // Hazir funksiyalar teqdim edir
+
+using namespace std;
+
+/* *** Predicat | Functor | Lambda | Algorithm *** */
+bool forSort(int num_1, int num_2)
+{
+	return num_1 < num_2;
+}
+
+bool forRemoveIt(int item)
+{
+	return item < 10;
+}
+
+void print(int item)
+{
+	cout << item << " ";
+}
+
+
+
+int main()
+{
+	// Predicat => bool return eden function pointer
+	list<int> numbers;
+	numbers.push_back(10);
+	numbers.push_back(12);
+	numbers.push_back(-12);
+	numbers.push_back(55);
+	numbers.push_back(10);
+	numbers.push_back(8);
+	numbers.push_back(11);
+
+
+	
+	for_each(begin(numbers), end(numbers), print);
+
+	numbers.sort(forSort);
+	//numbers.remove(10);
+	//numbers.remove_if(forRemoveIt);
+
+
+	cout << endl;
+	cout << endl;
+	cout << endl;
+
+	for_each(begin(numbers), end(numbers), print);
+}
+

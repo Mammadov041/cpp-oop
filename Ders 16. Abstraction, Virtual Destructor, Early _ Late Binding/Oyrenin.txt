@@ -1,0 +1,11 @@
+*** Bayram Hediyyesi ***
+
+1. OOP - en evvelinden abstraction-a qeder hersheyi Full  tekrar gelirsiniz
+2. Yeni movzu	
+   Exception ,  Exception handling => Yaxshi arasdirib kodlarina baxirsiniz
+
+3. Bayramdan qayitdiqda Gonderilmemish olaraq qalan herbir ev tapsjhiriqina gore 4 exal itirilecek
+
+
+
+

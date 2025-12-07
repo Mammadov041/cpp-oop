@@ -1,0 +1,30 @@
+/*
+    * Herbir Muellimin Ozunde Studentleri olur ve programa giren Muellim Oz login ve passwordunu yazir systme girir ve ancaq ozune aid olan telebeler uzerinde deishiklik ede bilir,
+    * Demeli Herbir Muellimin Arxada Telebelerini yadda saxlayan Ayrica File olmalidirki Program bashlayanda Ordan Onlar oxunub Arraya yazilsin
+    * Hansi muellim systeme girihs edibse onun Telebeleri arraya yazilir.
+    * 
+    * **************************************************************************
+        Studetn  => name surname age email avg Group
+        Teachers => name surname age email falary , StudentsArray
+
+
+        Teacher * teacher = new Teacher();
+
+        int count = 0;
+        Student ** studetns = NULL;
+
+
+        Login
+        Register
+
+
+
+
+        ** Login secildikde Muellim Password ve email daxil etdikde bura daxil ola bilmeldiir
+        [1]  => Show AllStudent
+        [2]  => Show same Group Students
+        [3]  => Create Student
+        [4]  => Delete student
+        [5]  => Save
+        [0]  => Exit    
+    */

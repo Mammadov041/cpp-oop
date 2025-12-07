@@ -1,0 +1,137 @@
+
+
+#include <iostream>
+#include<map>
+#include<cassert>
+
+using namespace std;
+
+template<class TKey, class TValue>
+class KeyValuePair
+{
+public:
+	TKey _Keypair;
+	TValue _ValuePair;
+
+	KeyValuePair() :_Keypair(), _ValuePair() {}
+	KeyValuePair(TKey key, TValue value) :_Keypair(key), _ValuePair(value) {}
+
+
+	TValue operator[](TKey key)
+	{
+		if (key == _Keypair)
+			return _ValuePair;
+		assert(!"Not found");
+	}
+};
+
+
+template<class TKey, class TValue>
+class Dictionary
+{
+public:
+	KeyValuePair<TKey, TValue>** _items = NULL;
+	int _count = 0;
+	int _capacity = 5;
+
+	Dictionary();
+
+	TValue item(const TKey key)
+	{
+		for (size_t i = 0; i < _count; i++)
+		{
+			//if (_items[i]->_Keypair == key)
+			//	return _items[i]->_ValuePair;
+
+			if (_items[i]->_Keypair == key)
+				return (*_items[i])[key];
+		}
+		assert(!"ERROR");
+	}
+
+	TValue operator[](const TKey key)
+	{
+		for (size_t i = 0; i < _count; i++)
+		{
+			if (_items[i]->_Keypair == key) return (*_items[i])[key];
+		}
+		// Key tapılmasa yenisini əlavə edin.
+
+		if (_count < _capacity)
+		{
+			_items[_count] =  new KeyValuePair<TKey, TValue>();
+			_items[_count]->_Keypair = key;
+		
+
+			_count++;
+			return _items[_count]->_ValuePair;
+		}
+
+		_capacity += 5;
+		KeyValuePair<TKey, TValue>** temp = new KeyValuePair<TKey, TValue>*[_capacity];
+
+		for (size_t i = 0; i < _count; i++)
+			temp[i] = _items[i];
+
+		temp[_count] = new KeyValuePair<TKey, TValue>();
+		temp[_count]->_Keypair = key;
+		_count++;
+
+		delete[] _items;
+		_items = temp;
+
+		return _items[_count-1]->_ValuePair;
+
+	}
+
+
+
+	void Add(TKey key, TValue value)
+	{
+		if (_count < _capacity)
+		{
+			_items[_count] = new KeyValuePair<TKey, TValue>(key, value);
+			_count++;
+			return;
+		}
+
+		_capacity += 5;
+		KeyValuePair<TKey, TValue>** temp = new KeyValuePair<TKey, TValue>*[_capacity];
+
+		for (size_t i = 0; i < _count; i++)
+			temp[i] = _items[i];
+		temp[_count] = new KeyValuePair<TKey, TValue>(key, value);
+		_count++;
+
+		delete[] _items;
+		_items = temp;
+
+	}
+};
+template<class TKey, class TValue>
+Dictionary<TKey, TValue>::Dictionary() { _items = new KeyValuePair<TKey, TValue>*[_capacity]; }
+
+
+int main()
+{
+
+	Dictionary<int, string> arr;
+
+	KeyValuePair<int, string> k(11, "Ismayil");
+
+	arr.Add(k._Keypair, k._ValuePair);
+
+	arr[12] = "salam";
+	cout << arr[12] << endl;
+
+	//arr._items[0] = k;
+	//arr._count++;
+
+	//arr[1];
+
+	//cout << arr._items[0]._Keypair << endl;
+	//cout << arr._items[0][11] << endl;
+
+
+}
+

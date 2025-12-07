@@ -1,0 +1,76 @@
+#include <iostream>
+
+using namespace std;
+
+/*
+    Smart Pointer
+    1. auto_ptr     => bir pointer bir addresse nezared edir. yeni bir addrese birden cox pointer nezaret ede bilmez 
+                        (Ikinci bir pointere vermek istedikde Deyer move edilir)
+
+    2. unique_ptr   => bir pointer bir addresse nezared edir. yeni bir addrese birden cox pointer nezaret ede bilmez
+                        (Ikinci pointere vermk istedikde error verir) (Anaq Ashkar formada Move constructora muraciet ede bilerik)
+    
+    3. shared_ptr   => oz daxilinde bir counter var. bir addresse birden cox pointer nezaret ede bilir
+
+    4. weak_ptr     =>
+
+
+*/
+
+// myAuto_ptr
+template<typename T>
+class my_auto_ptr
+{
+private:
+    T* _ptr;
+public:
+
+    // parametrli constructor
+    // copy constructor (move algoritmi ile)
+    // move constructro
+    // copy assigment operator
+    // get
+    // reset
+    // release
+
+    // dereference operator overloadin
+
+    // destructor
+
+};
+
+
+
+
+int main()
+{
+    //// auto_ptr
+   /* auto_ptr<int> ptr(new int(10));
+    cout << *ptr << endl;*/
+
+
+    //auto_ptr<int> ptr_2 = ptr;       // move Constructor ishleyir
+    //cout << *ptr_2 << endl;
+
+    ////cout << *ptr << endl; // Error
+
+    //auto_ptr<int> ptr_3 = move(ptr_2); // move Constructor ishleyir
+    //cout << *ptr_3 << endl;
+
+    //cout << ptr_3.get() << endl;  // Pointer-i return edir
+    ////ptr_3.reset(); // Pointer ve saxlanilan yer silir
+
+    //int*intPTR = ptr_3.release(); // auto_ptr objectini NULL edir ve Heap-deki deyeri bize return edir
+    //cout << *ptr_3 << endl;
+  
+
+    //// unique_ptr
+    //unique_ptr<string> name(new string("Hekim"));
+    //cout << name << endl;
+
+    ////unique_ptr<string> name_2 = name; // compiler time errror
+    ////unique_ptr<string> name_2(name); // compiler time errror
+    //unique_ptr<string> name_2 = move(name);
+    //cout << name << endl;
+    //cout << name_2 << endl;
+}

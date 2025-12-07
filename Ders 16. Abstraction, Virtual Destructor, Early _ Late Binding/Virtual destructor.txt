@@ -1,0 +1,48 @@
+
+#include <iostream>
+using namespace std;
+
+/*
+    1. Abstruction
+    2. Early Binding and Late Binding
+    3. Virtual Destructor
+*/
+// -----------------------------------------------
+// 3. Virtual Destructor
+
+class Animal
+{
+public:
+    int* age=new int(10);
+
+
+   virtual ~Animal()
+    {
+        cout << "Animal" << endl;
+        delete age;
+    }
+};
+
+class Dog : public Animal
+{
+public:
+    string* name = new string("Xoxan");
+
+    ~Dog() override
+    {
+        cout << "Dog" << endl;
+        delete name;
+      
+    }
+
+};
+
+
+
+int main()
+{
+    //Dog* ptr = new Dog();
+    Animal* ptr = new Dog();
+    delete ptr;
+}
+

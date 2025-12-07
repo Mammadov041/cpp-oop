@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+
+/*
+1. const method
+2. initalize list
+*/
+
+class Student
+{
+public:
+	int age;
+	char* name;
+
+	const int pin;
+	const int kod;
+
+	Student(int _pin):pin(_pin), kod(10)
+	{
+		
+	}
+
+	// const method  => bu funksiya daxilinde hecbir member assign edile bilmez
+	void Foo() 
+	{
+		//  age = 20;  // error
+		//  name = new char[] {"Hesen"};  // error
+	}
+};
+
+
+
+int main()
+{
+
+}

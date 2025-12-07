@@ -1,0 +1,62 @@
+
+#include <iostream>
+using namespace std;
+
+/*
+1. Explicite keyword
+2. inline function
+3. onstructor overloadin
+4. Delegate of constructor
+5. Destructor
+6. Dynamic Object and Dynmaic Memmber
+*/
+
+class Student {
+    char* _name;
+    int _age;
+public:
+    // Constructor overloading
+
+    Student()
+    {
+        _name = nullptr;
+        _age = 0;
+    }
+
+    explicit Student(char* name)
+    {
+        _age = 0;
+        _name = name;
+    }
+
+    explicit Student(int age)
+    {
+        cout << "Salam" << endl;
+        _name = NULL;
+        _age = age;
+    }
+
+    explicit Student(char* name, int age)
+    {
+        _name = name;
+        _age = age;
+    }
+
+    
+
+};
+
+
+int main()
+{
+
+    Student s1;
+    Student s2(new char[] {"Ruslan"});
+    Student s3(3);  // Explicite
+    Student s4(new char[] {"Ruslan"}, 3);
+
+
+    // Explicite keyword => Class-in objecti yaranan zaman = operatoru ile qeyri ashkar formada yaranmanin qarshisini alir
+    // Student s5 = true; // Implicite ()
+}
+

@@ -1,0 +1,55 @@
+
+
+#include <iostream>
+using namespace std;
+///// EXAMPLE
+
+class Person // BASE  // SuperClass  // Parent
+{
+public:
+    string name;
+    string surname;
+
+
+    Person(string name, string surname)
+    {
+        cout << "Person PAram Constructor" << endl;
+        this->name = name;
+        this->surname = surname;
+    }
+
+    ~Person()
+    {
+        cout << "Person Destructor" << endl;
+    }
+};
+
+class Student : public Person  // Derived   // SubClass   // Child
+{
+public:
+    float avg;
+
+    //// aftomatiq person-nin default constructoruna muraciet edir
+    Student(string name, string surname, int avg) 
+        :Person(name, surname)
+    {
+        cout << "Student Default Constructor" << endl;
+        this->avg = avg;
+    }
+
+
+    ~Student()
+    {
+        cout << "Student Destructor" << endl;
+    }
+};
+
+
+
+
+int main()
+{
+    
+   
+
+}

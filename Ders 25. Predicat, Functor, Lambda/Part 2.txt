@@ -1,0 +1,94 @@
+#include <iostream>
+#include <list>
+#include <map>
+#include <set>
+#include <string>
+#include <algorithm> // Hazir funksiyalar teqdim edir
+
+using namespace std;
+
+/* *** Predicat | Functor | Lambda | Algorithm *** */
+
+class Student
+{
+public:
+	string name;
+	string group;
+	int age;
+	Student(string name, string group, int age)
+		:name(name), group(group), age(age) {}
+};
+
+void print(Student& st)
+{
+	
+		cout << st.name << endl;
+}
+
+
+bool sortByAge(Student& st_1, Student& st_2)
+{
+	return st_1.age > st_2.age;
+}
+
+int main()
+{
+	list<Student> students;
+	students.push_back(Student("Ruslan", "3_22_4", 11));
+	students.push_back(Student("Aga", "3_22_4", 18));
+	students.push_back(Student("Penahli", "3_22_5", 23));
+	students.push_back(Student("Orxan", "3_22_6", 21));
+	students.push_back(Student("Reshad", "3_22_5", 25));
+	students.push_back(Student("Sevgi", "3_22_6", 19));
+	students.push_back(Student("Zehra", "3_22_5", 17));
+	students.push_back(Student("kenan", "3_22_6", 20));
+
+	/*for (auto& item : students)
+	{
+		if (item.age >= 20)
+		{
+			cout << item.name << endl;
+		}
+	}*/
+
+	for_each(begin(students), end(students), print);
+
+
+	students.sort(sortByAge);
+
+	auto enBoyuktelebe = begin(students);
+	cout << endl;
+	cout << endl;
+	cout << enBoyuktelebe->name << endl;
+	cout << endl;
+	cout << endl;
+
+	for_each(begin(students), end(students), print);
+
+
+	// Exampl with int
+	//list<int> numbers;
+	//numbers.push_back(10);
+	//numbers.push_back(12);
+	//numbers.push_back(-12);
+	//numbers.push_back(55);
+	//numbers.push_back(10);
+	//numbers.push_back(8);
+	//numbers.push_back(11);
+
+	//auto a = min_element(begin(numbers), end(numbers));
+
+	//cout << *a << endl;
+
+
+
+	//TASK 1:
+	//Student class = > name, surname, email, avg, group
+
+	//	in main :
+	//list yaradib en azi 20 ferqli telebe ile doldururuq.
+	//	Predicat istifade ederek.En yuksek qiymetli ve en kicik qiymetli telebe tapilir.
+	//	Fore_each  funksiyasi predicate ile yazilir telebeler ekrana cixsin
+
+}
+

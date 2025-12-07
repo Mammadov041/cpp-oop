@@ -1,0 +1,95 @@
+
+
+#include <iostream>
+using namespace std;
+/*
+	1. Move Constructor
+	2. Move Assigment operator
+	3. Operator Overloading
+*/
+
+class Test {
+public:
+	int* _number = nullptr;
+
+	Test()
+	{
+		cout << "Default constructor\n";
+	}
+	Test(int number)
+	{
+		cout << "Constructor with Param\n";
+		_number = new int(number);
+	}
+
+
+	Test(const Test& other) {
+
+		cout << "Copy constructor\n";
+
+		if (other._number)
+			_number = new int(*other._number);
+	}
+
+
+	Test& operator=(const Test& other) {
+		cout << "Copy Assigment operator\n";
+
+		if (_number != nullptr)
+			delete _number;
+
+		_number = new int(*other._number);
+
+		return  *this;
+	}
+
+	// Move Constructor
+	Test(Test&& other)
+	{
+		cout << "Move COnstructor" << endl;
+		this->_number = other._number;
+		other._number = nullptr;
+	}
+
+	// Move Assigment operator
+	Test& operator=(Test&& other)
+	{
+		cout << "Move Asigment operator" << endl;
+		if (this->_number != NULL)
+			delete this->_number;
+
+		this->_number = other._number;
+		other._number = NULL;
+
+		return *this;
+	}
+
+
+
+	~Test()
+	{
+		cout << "Destructor for -> " << _number << endl;
+		if (_number != nullptr)
+			delete _number;
+	}
+};
+
+
+
+
+
+
+
+int main()
+{
+	Test t; // Default constructor
+	Test t1(10); // Parametrli constructor
+	Test t2(t1); // Copy COnstructor
+	Test t3 = t2; // Copy COnstructor
+	t = t3;  // COpy Assigment operator
+
+	
+	Test t4 = move(t3);  // Move Constructor
+
+	t = move(t4);  // Move Assigment operator
+}

@@ -1,0 +1,70 @@
+#include <iostream>
+using namespace std;
+
+// Default constructor istifadesinin mumkun olmadiqi usullar
+// 1. delete qeyword  ile
+// 2. Parametrli constructor yaradmaq ile
+// 3. private etmek ile
+
+
+class Person
+{
+
+	Person() {}
+public:
+
+	char* name;
+	char* surname;
+	int age;
+
+
+	//Person()
+	//{
+	//	cout << "Object yarandi" << endl;
+	//	name = nullptr;
+	//	surname = nullptr;
+	//	age = 0;
+	//}
+
+	//Person() = delete;
+
+	Person(const char* name,const char* surname, int age)
+	{
+	
+		int len = strlen(name);
+		(*this).name = new char[len + 1];
+		for (size_t i = 0; i < len; i++)
+			this->name[i] = name[i];
+		this->name[len] = '\0';
+
+
+		int _len = strlen(surname);
+		this->surname = new char[_len + 1];
+		for (size_t i = 0; i < _len; i++)
+			this->surname[i] = surname[i];
+		this->surname[_len] = '\0';
+
+
+
+		this->age = age;
+	}
+
+
+	void print()
+	{
+		cout << "Surname: " << (this->surname != NULL ? surname : "NULL") << endl
+			<< "Name: " << (this->name != NULL ? name : "NULL") << endl
+			<< "Age: " << age << endl;
+	}
+
+};
+
+
+
+int main()
+{
+	Person p1;
+
+	Person* p2 = new Person();
+
+}

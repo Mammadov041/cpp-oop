@@ -1,0 +1,120 @@
+#include <iostream>
+using namespace std;
+
+// 1. Copy Constructor
+// 2. Copy assigment operator 
+
+
+class User
+{
+public:
+    static int _static_id;
+    int* _id=nullptr;
+    char* name=nullptr;
+    char* surname = nullptr;
+
+    User()
+    {
+        _id = new int(++_static_id);
+    }
+    User(const char*name, const char*surname)
+    {
+        cout << "Ctor with params" << endl;
+        _id = new int(++_static_id);
+        SetName(name);
+        SetSurname(surname);
+    }
+
+    
+
+    // Copy COnstructor
+    User(const User& other)
+    {
+        cout << "Ctor Copy" << endl;
+
+        this->_id = new int(_static_id++);
+        SetName(other.name);
+        SetSurname(other.surname);
+
+     
+    }
+
+
+
+    void SetName(const char* name)
+    {
+        int len = strlen(name);
+
+        if (this->name != NULL) delete[] this->name;
+
+        this->name = new char[len + 1];
+        strcpy_s(this->name, len + 1, name);
+    }
+    void SetSurname(const char* surname)
+    {
+        int len = strlen(surname);
+
+        if (this->surname != NULL) delete[] this->surname;
+
+        this->surname = new char[len + 1];
+        strcpy_s(this->surname, len + 1, surname);
+    }
+
+    void Print()
+    {
+        cout << "Id Address: " << (_id != NULL ? _id : 0) << endl;
+        cout << "Id : " << (_id != NULL ? *_id : 0) << endl;
+        cout << "Name : " << (name != NULL ? name : "NULL") << endl;
+        cout << "Surname : " << (surname != NULL ? surname : "NULL") << endl;
+    }
+
+    ~User()
+    {
+        cout << "Destructor for -> " << _id << endl;
+        delete _id;
+        delete[] name;
+        delete[] surname;    
+    }
+
+};
+int User::_static_id = 0;
+
+
+int main()
+{
+
+    //// 1. Shallow Copy  => Uzden kopyalamaq. Datanai yox addressi copy etmek
+    //// 2. Deep Copy     => Derinden lopyalamaq. Addresi yox datani copy etmek
+
+
+    //int* ptr = new int(10);
+    //// int* a = ptr; // shallow copy
+    //int* a = new int(10);  // deep copy
+
+    //delete ptr;
+    //delete a;
+    // --------------------------------------------------------
+
+     //User u1("Semaye", "Muqumova");
+     //  
+     //User u2(u1);// Default Copy Constructor (Shallow Copy)
+     //u1.Print();
+     //u2.Print();
+
+
+     //User u3 = u1; // 
+     //u3.Print();
+    // --------------------------------------------------------
+
+    User u1("Semaye", "Muqumova");
+
+    User u2(u1);//
+    u1.Print();
+    u2.Print();
+
+
+
+
+
+
+}

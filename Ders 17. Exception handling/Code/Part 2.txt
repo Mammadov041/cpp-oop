@@ -1,0 +1,111 @@
+#include <iostream>
+using namespace std;
+
+class Some :public exception { public: int num; };
+
+void exampleException(int item)
+{
+    switch (item)
+    {
+    case 1:
+        throw 12352;
+    case 2:
+        throw 135.36;
+    case 3:
+        throw 15U;
+    case 4:
+        throw 'A';
+    case 5:
+        throw out_of_range("Indexde kenara cixma var");
+    case 6:
+        throw Some();
+    default:
+        throw exception("Error atdim bile bile");
+    }
+}
+
+
+void foo() noexcept
+{}
+
+int main()
+{
+
+   
+  /*  try
+    {
+        cout << "Hakuna Matata" << endl;
+        exampleException(6);
+        cout << "Endl" << endl;
+    }
+    catch (int ex)
+    {
+        cout << ex << endl;
+        cout << "int error oldu" << endl;
+    }
+    catch (double)
+    {
+        cout << "Double error oldu" << endl;
+    }
+    catch (out_of_range ex)
+    {
+        cout << "out of" << endl;
+    }
+    catch (exception* ex)
+    {
+        cout << ex.what() << endl;
+        cout << "Exception error oldu" << endl;
+    }
+    catch (...)
+    {
+        cout << "Umumi nese error var" << endl;
+    }
+    */
+
+
+    //// Standart exceptions
+    //throw new exception();
+    //throw new exception("Message");
+    //throw new invalid_argument("Mesage");
+    //throw new length_error("Mesage");
+    //throw new bad_array_new_length();
+    //throw new bad_cast();
+    //throw new bad_weak_ptr();
+    //throw new exception_ptr();
+
+ // -------------------------------------------------------------------------------------------------------------------------------------
+ // -------------------------------------------------------------------------------------------------------------------------------------
+
+    // Inner exception (rethrow)
+    // noexcept
+    // Stack unWinding
+    // Logging
+
+
+    //try
+    //{
+    //    try
+    //    {
+    //        cout << "Salam" << endl;
+    //        exampleException(5);
+    //    }
+    //    catch (exception&)
+    //    {
+
+    //        cout << "Error tutuldu" << endl;
+    //        throw bad_exception(); //  rethrow
+
+    //    }
+
+    //}
+    //catch (bad_exception)
+    //{
+    //    cout << "Error deqiq tutuldu bu sefer" << endl;
+    //}
+
+
+
+
+
+
+}

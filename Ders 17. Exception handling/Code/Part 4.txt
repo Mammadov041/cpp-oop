@@ -1,0 +1,76 @@
+#include <iostream>
+#include<string>
+using namespace std;
+
+
+class NullException : public exception
+{
+	string _message;
+	string _date;
+	string _time;
+	string _source;
+	int _line;
+public:
+	NullException(string message = "Null Exeption", string source = "Null", string date = "Null", string time = "Null", int line = 0)
+		:exception(message.c_str())
+	{
+		_source = source;
+		_date = date;
+		_line = line;
+		_time = time;
+		
+		_message = "Message: " + string(exception::what())
+			+ "\nFIle: " + _source
+			+ "\nDate: " + _date
+			+ "\nTime: " + _time
+			+ "\nLine: " + to_string(_line);
+	}
+
+
+	char const* what() const override
+	{
+		return _message.c_str();
+	}
+};
+
+class Some {};
+
+void exampleException(int item)
+{
+    switch (item)
+    {
+    case 1:
+        throw 12352;
+    case 2:
+        throw 135.36;
+    case 3:
+        throw 15U;
+    case 4:
+        throw 'A';
+    case 5:
+        throw NullException("Null Error oldu nedense", __FILE__, __DATE__, __TIME__, __LINE__);
+    case 6:
+        throw Some();
+    default:
+        throw exception("Error atdim bile bile");
+    }
+}
+
+
+int main()
+{
+	// __FILE__   => hazirda olduqumuz filen path bize verir
+	//__DATE__  => Hazirki tarix
+	//__TIME__  => Zamani verir
+	//__LINE__  => setiri
+
+	try
+	{
+		exampleException(5);
+	}
+	catch (exception& ex)
+	{
+		cout << ex.what() << endl;
+	}
+
+}

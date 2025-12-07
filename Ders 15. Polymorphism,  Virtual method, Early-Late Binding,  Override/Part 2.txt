@@ -1,0 +1,81 @@
+#include <iostream>
+#include<cassert>
+using namespace std;
+
+
+/*
+	1. Polymorphsm
+	2. Virtual method
+	3. upCasting, downCasting
+	4. final (seald class)
+*/
+// ---------------------------------------------
+// 1. Virtual Method
+
+class Base
+{
+protected:
+	int value;
+	Base(int v) : value(v) { cout << "Base  Constructor" << endl; }
+public:
+
+	string GetName() { return "Base"; }
+	int GetNumber() { return value; }
+};
+
+class Derived : public Base
+{
+public:
+	Derived(int v) : Base(v) { cout << "Derived Constructor" << endl; }
+
+	string GetName() { return "Derived"; }
+	int GetNumber() { return value + 2; }
+
+	void Foo() { cout << "Derived Foo" << endl; }
+
+};
+
+
+
+class Some : public Derived
+{
+public:
+	Some(int v) : Derived(v) { cout << "Derived Constructor" << endl; }
+	string GetName() { return "Some"; }
+	int GetNumber() { return value + 20; }
+
+	void DOO() {}
+};
+
+
+// 3. upCasting, downCasting
+// upCasting   =>  
+// downCasting => 
+
+
+
+int main()
+{
+
+	//Derived* DPtr = new Derived(10);
+	//Some* SPtr = new Some(10);
+
+
+	//Base* BPtr = DPtr; // UpCasting
+	//((Base*)DPtr)->GetName();   // UpCasting
+
+
+	//Some*a = ((Some*)DPtr);
+	//a->DOO(); 
+
+
+	Base** arr = new Base * [4];
+	arr[0]= new Some(10);
+	arr[1]= new Derived(12);
+	arr[2]= new Derived(13);
+	arr[3]= new Some(14);
+
+
+	((Derived*)arr[2])->Foo(); // DownCasting
+
+}

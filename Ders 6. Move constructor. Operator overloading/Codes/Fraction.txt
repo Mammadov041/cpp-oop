@@ -1,0 +1,167 @@
+
+
+#include <iostream>
+using namespace std;
+/*
+	1. Move Constructor+
+	2. Move Assigment operator+
+
+	3. Operator Overloading  (+,-,*,/,==,<,>,<=,>=,!=,[],(),)
+
+	4. noexcept  =>
+*/
+
+
+class Fraction
+{
+public:
+	int _num;
+	int _denum;
+
+	Fraction() = delete;
+	Fraction(int num, int denum) : _num(num), _denum(denum)
+	{
+		cout << "Constructor with params" << endl;
+	}
+
+	Fraction(const Fraction& other)
+	{
+		cout << "Copy Constructor" << endl;
+		_num = other._num;
+		_denum = other._denum;
+	}
+	void print() noexcept
+	{
+		cout << _num << "/" << _denum << endl;
+	}
+
+
+	Fraction operator+(const Fraction& p1)
+	{
+		cout << "Operator +" << endl;
+		int Mexrec = this->_denum * p1._denum;
+		int Suret = this->_denum * p1._num + this->_num * p1._denum;
+
+		return Fraction(Suret, Mexrec);
+	}
+	Fraction operator+(const int& p1)
+	{
+		cout << "Operator +" << endl;
+		int Mexrec = this->_denum;
+		int Suret = this->_num + p1 * this->_denum;
+
+		return Fraction(Suret, Mexrec);
+	}
+
+
+	Fraction operator-(const Fraction& p1)
+	{
+		cout << "Operator -" << endl;
+		int Mexrec = this->_denum * p1._denum;
+		int Suret = this->_denum * p1._num - this->_num * p1._denum;
+
+		return Fraction(Suret, Mexrec);
+	}
+
+	Fraction operator*(const Fraction& p1)
+	{
+		cout << "Operator *" << endl;
+		int Mexrec = this->_denum * p1._denum;
+		int Suret = this->_num * p1._num;
+
+		return Fraction(Suret, Mexrec);
+	}
+
+	Fraction& operator*=(const Fraction& p1)
+	{
+
+		this->_denum = this->_denum * p1._denum;
+		this->_num = this->_num * p1._num;
+
+		return *this;
+	}
+
+	Fraction& operator-()
+	{
+		_num = -_num;
+		_denum = _denum;
+
+		return *this;
+	}
+
+	bool operator==(const Fraction& p1)
+	{
+		return (_num == p1._num && _denum == p1._denum);
+	}
+	bool operator!=(const Fraction& p1)
+	{
+		return !(_num == p1._num && _denum == p1._denum);
+	}
+
+	//  !
+	bool operator!()
+	{
+		return !_num;
+	}
+
+	
+	// ++    --
+	// Postfix
+	Fraction& operator++(int)
+	{
+		this->_num++;
+		this->_denum++;
+
+		return *this;
+	}
+
+	Fraction& operator--(int)
+	{
+		this->_num--;
+		this->_denum--;
+
+		return *this;
+	}
+
+	// prefix
+	Fraction& operator++()
+	{
+		this->_num++;
+		this->_denum++;
+
+		return *this;
+	}
+
+	Fraction& operator--()
+	{
+		this->_num--;
+		this->_denum--;
+
+		return *this;
+	}
+};
+
+
+
+
+
+
+int main()
+{
+	Fraction a(1, 2);
+	Fraction b(1, 3);
+
+	//Fraction c = a + b;
+	//Fraction d = a + 25;
+
+	//c *= b;
+
+	//-b;
+	//!b;
+	Fraction d = --a;
+	d.print();
+
+
+	
+
+}

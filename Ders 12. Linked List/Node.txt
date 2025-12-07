@@ -1,0 +1,37 @@
+
+
+#include <iostream>
+
+using namespace std;
+
+class Node
+{
+public:
+	string data;
+	Node* next;
+	Node() :data(""), next() {}
+	Node(string info) :data(info), next() {}
+};
+
+int main()
+{
+
+	Node item_1("Ibrahim");
+	Node item_2("Hesen");
+	Node item_3("Huseyn");
+
+	item_1.next = &item_2;
+	item_2.next = &item_3;
+
+
+
+	Node* head = &item_1;
+	while (head->next != NULL)
+	{
+		cout << head->data << endl;
+		head = head->next;
+	}
+		cout << head->data << endl;
+
+}
+

@@ -1,0 +1,186 @@
+#include <iostream>
+#include <iomanip>
+#include<string>
+#include<sstream> // stringStream
+using namespace std;
+
+
+void addNumber(int*& arr, int& size, int number)
+{
+	int* newArray = new int[size + 1];
+	for (size_t i = 0; i < size; i++)
+		newArray[i] = arr[i];
+	newArray[size] = number;
+	size++;
+	delete[] arr;
+	arr = newArray;
+}
+
+int main()
+{
+
+	{
+		//cout << showpos << 5 << endl;
+		//cout << noshowpos << endl;
+		////cout << noshowpos << 5 << endl;
+		//cout << -5 << endl;
+
+
+		//cout << boolalpha << true << endl;
+	}
+
+	{
+		//const int size = 3;
+		//int arr[size][size] = { 13232321,3215454132,321213,5615614,21,54,132564,132564,123 };
+
+
+		//for (size_t i = 0; i < size; i++)
+		//{
+		//	for (size_t j = 0; j < size; j++)
+		//	{
+		//		cout << setw(14) << left << arr[i][j] << " ";
+		//	}
+		//	cout << endl;
+		//}
+	}
+
+	{
+
+		//char* str = new char[20] {};
+		//char* str_1 = new char[20] {};
+
+		///*cin >> str;
+		//cin >> str_1;*/
+
+		///*	cout << str << endl;
+		//	cout << str_1 << endl;*/
+
+		////cin.getline(str, 5);
+
+		//cin.getline(str, 20, ':');
+		//cout << str << endl;
+	}
+
+	{
+		//// eof  => peek()
+		//string str;
+		//cin >> str;
+		//
+		//do{
+		//	cout << str << endl;
+		//	cin >> str;
+		//} while (cin.peek() != 10);
+		//cout << str << endl;
+	}
+
+	{
+		///*
+		//istifadeci Claviaturadan istediyi qeder eded daxil edir. 
+		//hemin ededleri bir arraya yigmaq lazimdir
+
+		//int *ptr = new int[5]{}		
+		//*/
+
+
+		//string number;
+		//int size = 0;
+		//int* arr = new int[size];
+
+		//cout << "Enter your number: ";
+		//
+		//do
+		//{
+		//	getline(cin, number);
+		//	
+		//	if (number.empty() == true)
+		//		break;
+		//
+		//	addNumber(arr, size, stoi(number));
+		//} while (true);
+
+		//for (size_t i = 0; i < size; i++)
+		//	cout << arr[i] << " ";
+		//cout << endl;
+
+	}
+
+	// -----------------------------------------------------
+
+	{
+		//stringstream ss;
+		//ss << "Input edildi Stream -e";
+
+		//string data;
+		////ss >> data;
+		//getline(ss,data);
+
+		//cout << data << endl;
+	}
+
+
+	{
+		//stringstream ss;
+		//ss << "Cavid Atamoghlanov 19";
+
+		//string name;
+		//string surname;
+		//int age;
+
+		//ss >> name;
+		//ss >> surname;
+		//ss >> age;
+
+		//cout << name << " " << surname << " " << age << endl;
+	}
+
+	{
+		//stringstream ss;
+		//ss.str("Salam Penahli");
+		//cout << ss.str() <<endl;
+	}
+
+	{
+		//stringstream ss;
+		////ss.str("10 20 30");
+		////ss.str("114 25 35"); // Stream deki butun datani temizleyir sonra yenini elave edir
+
+		//ss << "10 20 30";
+		//ss << "10 20 30";
+		//cout << ss.str() << endl;
+
+	}
+
+
+	{
+		stringstream ss;
+		ss.str("Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book");
+
+		string data;
+		string copy;
+		while (!ss.eof())
+		{
+			ss >> copy;
+			data = data + copy + " ";
+			
+		}
+		cout << copy << endl;
+
+
+		/*	getline(ss, data);
+			cout << data <<  endl;*/
+
+		/*
+
+			
+			ss << "120 203 340";
+			ss << " 10 20 30";
+			ss << " 10 1 60";
+			ss << " 10 1 -30";
+			ss << 12;
+
+			int[]
+		
+		*/
+
+	}
+}

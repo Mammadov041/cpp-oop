@@ -1,0 +1,134 @@
+
+
+#include <iostream>
+using namespace std;
+
+
+/*
+    Relation  => Class-lar arasi elaqeler
+        1. has a (Accocation)    => Vardir
+        2. use   (Dependency)    => Asliliq
+        3. is a  (Inheritence)   =>
+
+*/
+
+//// 1. has a (Accocation)    => Vardir (class-daxilinde diger classin objectini field olaraq istifade edilmesi)
+//    // Some has a String Name
+//class Date
+//{
+//
+//};
+//class Some
+//{
+//public:
+//    string name;
+//    Date time;
+//};
+
+// --------------------------------------------------------------------
+////2. use(Dependency) = > Asliliq (Class-daxilinde diger classi parametr veya return type-kimi istifade etmek)
+//    // Some use string
+//class Some
+//{
+//public:
+//
+//
+//    void SetName(string name) {}
+//    string GetName() { }
+//};
+// --------------------------------------------------------------------
+//// 3. is a  (Inheritence) => Toreme ()
+//
+//class Person
+//{
+//public:
+//    string name;
+//    string surname;
+//    string email;
+//    string number;
+//    Person()
+//    {
+//        cout << "Person Default Constructor" << endl;
+//    }
+//
+//    Person(int num)
+//    {
+//        cout << "Person PAram Constructor" << endl;
+//    }
+//};
+//
+//class Student: public Person
+//{
+//public:
+//    float avg;
+//
+//    //// aftomatiq person-nin default constructoruna muraciet edir
+//    Student()
+//    {
+//        cout << "Student Default Constructor" << endl;
+//    }
+//
+//
+//    //// 
+//    //Student():Person(15)
+//    //{
+//    //    cout << "Student Default Constructor" << endl;
+//    //}
+//};
+
+
+//
+///// EXAMPLE
+//
+//class Person
+//{
+//public:
+//    string name;
+//    string surname;
+//
+//
+//    Person(string name, string surname)
+//    {
+//        cout << "Person PAram Constructor" << endl;
+//        this->name = name;
+//        this->surname = surname;
+//    }
+//
+//    ~Person()
+//    {
+//        cout << "Person Destructor" << endl;
+//    }
+//};
+//
+//class Student : public Person
+//{
+//public:
+//    float avg;
+//
+//    //// aftomatiq person-nin default constructoruna muraciet edir
+//    Student(string name, string surname, int avg) 
+//        :Person(name, surname)
+//    {
+//        cout << "Student Default Constructor" << endl;
+//        this->avg = avg;
+//    }
+//
+//
+//    ~Student()
+//    {
+//        cout << "Student Destructor" << endl;
+//    }
+//};
+
+
+
+
+int main()
+{
+    
+   /* Student obj("Cavid", "Atamoghlanov", 15.3);
+    
+
+    cout << obj.name << endl;*/
+
+}

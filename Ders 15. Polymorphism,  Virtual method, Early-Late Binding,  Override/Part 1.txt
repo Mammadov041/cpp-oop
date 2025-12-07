@@ -1,0 +1,100 @@
+#include <iostream>
+#include<cassert>
+using namespace std;
+
+
+/*
+	1. Polymorphsm
+	2. Virtual method
+	3. upCasting, downCasting
+	4. final (seald class)
+*/
+// ---------------------------------------------
+// 1. Virtual Method
+
+class Base
+{
+protected:
+	int value;
+	Base(int v) : value(v) { cout << "Base  Constructor" << endl; }
+public:
+
+	virtual	string GetName() { return "Base"; }
+	virtual int GetNumber() { return value; }
+};
+
+class Derived : public Base
+{
+public:
+	Derived(int v) : Base(v) { cout << "Derived Constructor" << endl; }
+
+	string GetName() override { return "Derived"; }
+	int GetNumber() { return value + 2; }  // default override edilir
+};
+
+
+
+class Some : public Derived
+{
+public:
+	Some(int v) : Derived(v) { cout << "Derived Constructor" << endl; }
+	string GetName() override { return "Some"; }
+};
+
+
+
+
+
+
+//class Derived_2 : public Base
+//{
+//public:
+//	Derived_2(int v) : Base(v) { cout << "Derived Constructor" << endl; }
+//
+//	string GetName() override { return "Derived_2"; }
+//
+//};
+
+int main()
+{
+
+	{
+		/*Base b(10);
+		cout << b.GetName()<< endl;
+		cout << b.GetNumber()<< endl;*/
+	}
+
+	{
+		/*	Derived obj(10);
+			cout << obj.GetName() << endl;
+			cout << obj.GetNumber() << endl;*/
+	}
+
+	{
+		/*Derived obj(10);
+		Base* ptr = &obj;
+		Base& ref = obj;
+
+		cout << obj.GetName() << endl;
+		cout << ptr->GetName() << endl;
+		cout << ref.GetName() << endl;
+
+		cout << ref.GetNumber() << endl;
+
+		Base* ptrrrr = new Derived_2(10);
+		cout << ptrrrr->GetName() << endl;
+		cout << ptrrrr->GetNumber() << endl;*/
+	}
+
+	{
+		Some s(10);
+		cout << s.GetName() << endl;
+
+		Base* ptr = &s;
+		Derived* ptrr = &s;
+
+		cout << ptr->GetName() << endl;
+		//cout << ptrr->GetName() << endl;
+	}
+
+}

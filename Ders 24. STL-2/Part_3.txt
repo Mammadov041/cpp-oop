@@ -1,0 +1,44 @@
+#include <iostream>
+#include <list> // double linked list
+#include <forward_list> // single linked list
+#include <set> // set, MultiSet
+#include <map> // map, multiMap
+using namespace std;
+
+/*
+	STL - Standart Template Liblary
+	list
+	set
+	map
+*/
+
+
+int main()
+{
+	// map (dictionary)  => key and value princips
+
+	//map<int, string> names;
+
+	//names.insert({ {12,"Cavid"}, {13,"Vusal"} });
+	////cout << names.at(12) << endl;
+
+	//for (auto item : names)
+	//{
+	//	cout << item.first << endl;
+	//}
+
+
+	map<int, list<string>> student;
+	student.insert({1, {"Hesen", "Hesenov", "hesen@gmail.com", "15"}});
+
+	for (auto item : student.at(1))
+	{
+		cout << item << endl;
+	}
+
+	list< map<int, list<string>>> students;
+	students.push_back(student);
+
+
+}
+

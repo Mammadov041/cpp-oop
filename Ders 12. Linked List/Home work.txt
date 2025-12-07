@@ -1,0 +1,1 @@
+Dersde yazdiqimi SingleLinkedList ve doubleLinkedList methodlarini tamamlayin yazilmayanlari yazin

@@ -1,0 +1,2 @@
+Umumi Stream
+File stream => Hansi methodlari var nece istifade edilir

@@ -1,0 +1,97 @@
+
+#include <iostream>
+using namespace std;
+
+/*
+
+7. static member   => 
+*/
+//4. Delegate of constructor  => kod tekrarinin qarshisini almaq ucundur. Eyer bir constructor daxilindeki kodlarik boyuk ekseriyyeti diger kostructor ile eynidirse istifade ede bilerik
+
+enum Color{yellow, green};
+class Student {
+	char* _name;
+	int _age;
+	static int static_id;
+	int Id; 
+
+public:
+	Student()
+	{
+		_name = nullptr;
+		_age = 0;
+		Id = static_id++;
+	}
+
+	Student(char* name) : Student()
+	{
+		_name = name;
+		Id = static_id++;
+	}
+
+	Student(int age) : Student()
+	{
+		_age = age;
+		Id = static_id++;
+	}
+
+	Student(char* name, int age): Student(age)
+	{
+		_name = name;	
+		Id = static_id++;
+	}
+
+	static int GetStaticID() { return static_id; }
+	int GetID() { return Id; }
+
+	static void Foo() { cout << "Hakuna matata"; }
+	inline void Print()
+	{
+		cout << "Name: " << (_name != NULL ? _name : "NULL") << endl;
+		cout << "Age: " << _age << endl;
+	}
+
+	~Student()
+	{
+		if (_name != NULL)
+			delete[] _name;
+	}
+};
+
+int Student::static_id =1
+
+
+int main()
+{
+
+	Student s1;
+	Student s2;
+
+
+	cout << "S1: " << s1.GetID() << endl;
+	cout << "S2: " << s2.GetID() << endl;
+
+	cout << Student::GetStaticID()-1 << endl;
+
+
+
+	/*
+	   Car class-i yaradilmali,  Vendor, Model, Color, Year, id, static_id
+    butun fieldler dynamic olmalidir, Encapsulation prinsipine uygun kod yazilmalidir
+ 
+    ** Methods
+        show
+        set ve get methodlari
+        default ve parametrli constructor
+        destructor olmalidir
+ 
+    ** Main
+    * Dynamic car array-i yaradib icine coxlu masin elave edin.
+    * ve arraydeki masinlari dobur ile cagirib show edin
+	
+	*/
+
+
+	
+}
+

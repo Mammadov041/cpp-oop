@@ -1,0 +1,122 @@
+#include <iostream>
+#include <list>
+#include <map>
+#include <set>
+#include <string>
+#include <algorithm> // Hazir funksiyalar teqdim edir
+
+using namespace std;
+
+/* *** Predicat | Functor | Lambda | Algorithm *** */
+
+void foo(void (*ptr)())
+{
+
+	ptr();
+}
+
+
+void doo(double (*ptr)(int, double))
+{
+	cout << ptr(10, 25.35) << endl;
+}
+
+int number = 21; // global deishen
+
+int main()
+{
+	// Lambda => anonym function.
+
+	//// syntax => aftomatiqk onun printeri gelir
+	//[]()->void {
+	//	cout << "Hakuna Matata 1" << endl;
+	//}(); // invoke
+
+
+	//void (*ptr)() = []()->void {
+	//	cout << "Hakuna Matata 1" << endl;
+	//}; 
+
+	//ptr();
+
+	//foo([]()->void {cout << "Hello World" << endl; });
+
+	// []   |=> Capture List
+	// ()   |=> Parametr list
+	// ->   |=> Return type
+	// {}   |=> Body
+
+	//doo([](int a, double b)->double
+	//	{
+	//		double result = a + b;
+	//		return result;
+	//	});
+
+
+	//// example
+	//list<int> numbers;
+	//numbers.push_back(10);
+	//numbers.push_back(12);
+	//numbers.push_back(-12);
+	//numbers.push_back(55);
+	//numbers.push_back(10);
+	//numbers.push_back(8);
+	//numbers.push_back(11);
+
+
+
+	//for_each(begin(numbers), end(numbers), [](int num)->void 
+	//	{
+	//		cout << num << " ";
+	//	});
+
+
+	// Capture list
+	int a = 10;
+	int b = 15;
+	int c = -21;
+
+	// By Value (copy) => istifade ede bilerik lakin assign ede bilmerik
+	[a, b]()->void
+	{
+		cout << a << endl;
+		//a = 18; // error
+		cout << b << endl;
+		//cout << c << endl; // error
+
+	}();
+
+
+	// Access all Variable for By Value
+	[=]()->void
+	{
+		cout << a << endl;
+		//a = 18; // error
+		cout << b << endl;
+		cout << c << endl;
+
+	}();
+
+
+	// By Reference => hem istifade ede biler hemde deishe bilerik
+	[&a, b]()->void
+	{
+		cout << a << endl;
+		a = 18; 
+		cout << b << endl;
+	}();
+
+
+	// Access all Variable for By Reference
+	[&]()->void
+	{
+		cout << a << endl;
+		a = 18;
+		cout << b << endl;
+		cout << c << endl;
+
+	}();
+
+
+}
+

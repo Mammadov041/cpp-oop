@@ -1,0 +1,72 @@
+#include <iostream>
+using namespace std;
+
+// string
+
+int main()
+{
+
+	//string name = "Hakuna";
+	//string name1("Hakuna");
+	//string a("Step It Academy", 8);
+	//cout << a << endl;
+
+	//string b(10, 'a');
+	//cout << b << endl;
+
+
+	//string text = "Nazim emi senin qadani alarassssm. sene canim qurban sen allah de gorum necersen";
+	//
+	//cout << text.c_str() << endl;  // stringin daxilindeki char arrayi constand qaytarir
+	//cout << text.data() << endl;   // stringin daxilindeki char arrayi constand qaytarir
+
+	//cout << text.length() << endl; // symbollarin sayini verir
+	//cout << text.size() << endl;   // symbollarin sayini verir
+
+	//cout << text.capacity() << endl; // 16 dan bashlayir 16 - arta rata gedir
+
+	//text = "Nazim";
+	//cout << text.capacity() << endl;
+	//text.shrink_to_fit();   // capasity-ni  copaklasdirir
+
+	//cout << text.capacity() << endl;
+
+	// ----------------------------------------------------------
+	//string text = "Salam";
+
+	//text.reserve(250);
+	//text.append(3000,'a');
+	//text.append(" Hesen");
+	//text.append("Hakuna", 3);
+
+	////cout << text << endl;
+	//string text = "Salam Nazim..";
+	//text.assign("Salam"); // textin deyerini assign edir
+	//cout << text << endl;
+
+	//cout << text[3] << endl;
+	//cout << text.at(3) << endl; //  verilmish indeksdeki elementi return edir
+
+
+	//cout << text.back() << endl; // sonuncu symbolu return edir
+	//char a = text.back();
+
+	//text.clear();
+	string text = "Salam";
+	//cout << text.compare("Salam") << endl; // =>bire bir deyerler eynidirse 0- verecek 
+	//cout << text.compare("Aaaa") << endl;
+	//cout << text.compare("ZZZZZ") << endl;
+	//char* a = new char[100];
+	//text.copy(a,5);
+
+
+	//if (text.empty() == true)
+	//	cout << "Bosdur" << endl;
+	//else
+	//	cout << text << endl;
+
+	//cout << text.find('a') << endl; //  verilmish elementin indeksini return edir
+	//cout << text.rfind('c') << endl;
+
+	//text.insert(3,"Salam");// verilmish index-e elave edir.
+}

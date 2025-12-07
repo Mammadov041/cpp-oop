@@ -1,0 +1,105 @@
+// Vector
+class Vector
+{
+private:
+	int* _array = NULL;
+	int _size = 0;
+	int _capacity = 16;
+public:
+	
+	Vector()
+	{
+		_array = new int[_capacity] {};
+	}
+	Vector(int capacity)
+	{
+		while (_capacity <= capacity)
+			_capacity += 16;
+		_array = new int[_capacity];
+	}
+
+	// sonuna yeni elemnent elave edir
+	void push_back(int item)
+	{
+		if (_size < _capacity)
+		{
+			_array[_size] = item;
+			_size++;
+			return;
+		}
+
+		_capacity *= 2;
+		int* temp = new int[_capacity];
+		for (size_t i = 0; i < _size; i++)
+			temp[i] = _array[i];
+		
+		temp[_size] = item;
+		_size++;
+
+		delete[] _array;
+		_array = temp;
+	}
+
+	// evvele elave edir
+	void push_front(int item)
+	{
+		if (_size == _capacity)
+		{
+			_capacity *= 2;
+			int* temp = new int[_capacity];
+			temp[0] = item;
+
+			for (size_t i = 0; i < _size; i++)
+				temp[i + 1] = _array[i];
+			_size++;
+
+			delete[] _array;
+			_array = temp;
+			return;
+		}
+
+		for (size_t i = _size; i > 0; i--)
+			_array[i] = _array[i - 1];
+		_array[0] = item;
+		_size++;
+	}
+
+	void clear()
+	{
+		for (size_t i = 0; i < _size; i++)
+			_array[i] = 0;
+	}
+
+	int at(int index)
+	{
+		return _array[index];
+	}
+
+	// []  => Zero base index
+	int& operator[](const int& index)
+	{
+		return _array[index];
+	}
+
+
+	// ()  => 
+	void operator()() {
+		for (size_t i = 0; i < _size; i++)
+			cout << _array[i] << " ";
+		cout << endl;
+	}
+
+
+	// explicite type
+	operator int() {
+		int sum = 0;
+		for (size_t i = 0; i < _size; i++)
+			sum += _array[i];
+		return sum;
+	}
+
+	operator bool() {
+		return _size;
+	}
+
+};

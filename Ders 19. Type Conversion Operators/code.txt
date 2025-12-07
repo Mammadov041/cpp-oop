@@ -1,0 +1,787 @@
+#include <iostream>
+#include <string>
+//#include <typeinfo>
+
+
+
+using namespace std;
+
+
+
+//// Type Conversion
+// 1) implicit (qeyri-ashkar)
+// 2) explicit (ashkar) => (typecast)
+
+
+//void main() {
+//	// auto& type1 = typeid(1 + 1.5);
+//	// const type_info& type2 = typeid(1 + 1.5);
+//	// 
+//	// cout << type1.name() << endl;
+//	// cout << type2.name() << endl;
+//}
+
+
+
+
+
+
+
+
+//// Type Conversion Operators in C++
+// static_cast
+// dynamic_cast
+// const_cast
+// reinterpret_cast
+
+
+
+
+// bit field
+
+
+
+
+//class A{
+//    double b1;
+//    int b2;
+//    bool b3;
+//    short b4;
+//    bool b5;
+//    double b6;
+//};
+
+
+
+
+
+
+
+
+
+
+ // class Employee {
+ // public:
+ // 	int id = 0;
+ //    Employee() {
+ //        cout << "default Employee\n";
+ //    };
+ // 	Employee(int id) : id(id) {
+ //        cout << "param Employee\n";
+ //    };
+ // 
+ // 
+ // 	int getId() { return id; }
+ // };
+ // 
+ // 
+ // class Police : public Employee {
+ // public:
+ // 	Police(int id) : Employee(id) {};
+ // 	int getValue() { return id * 100; }
+ // };
+ // 
+ // 
+ // class Teacher : public Employee {
+ // public:
+ // 	Teacher(int id) : Employee(id) {};
+ // 	string method1() { return "Idman saglamliqdi"; }
+ // 	string method2() { return "Maskavi tax"; }
+ // };
+ // 
+ // 
+ // int main()
+ // {
+ // 	// Police p(2);
+ // 	// Teacher t(3);
+ //    // 
+ //    // 
+ // 	// Employee e = p; // (New Employee)
+ // 	// // cout << e.getId() << endl;
+ //    // 
+ // 	// // Police downCast = (Police)e; // invalid
+ // 
+ // 
+ // 
+ // 
+ // 
+ // 	// Pointer, Reference
+ // 	
+ // 	// Employee* ePtr = &p;
+ //    // cout << ePtr->getId() << endl;
+ //    // Police* p1 = (Police*)ePtr;
+ //    // cout << p1->getId() << endl;
+ //    // cout << p1->getValue() << endl;
+ // 
+ // 
+ // 
+ // 
+ //    // Employee& ePtr = p;
+ // 	// Police& downCast = (Police&)(ePtr);
+ // 	// cout << downCast.getValue() << endl;
+ // 
+ // }
+
+
+
+
+
+
+// class A{};
+// 
+// int main() {
+// 	// static_cast - compile cast
+// 
+// 	A a;
+// 	// char* symbol1 = (char*)&a;
+// 	// char* symbol2 = static_cast<char*>(&a); // invalid
+// 
+// 
+// 
+// 	// float f = 12.5f;
+// 	// int number = static_cast<int>(f);
+// 	// cout << number << endl;
+// 
+// 
+// 
+// 	// char s = 'A';
+// 	// int* ptr1 = static_cast<int*>(&s);
+// 	// int* ptr2 =(int*)(&s);
+// 
+// }
+
+
+
+
+// class Int {
+// 	int x;
+// 
+// public:
+// 	Int(int x) : x(x) {}
+// 
+// 	explicit operator string() {
+// 		return to_string(x);
+// 	}
+// };
+// 
+// 
+// int main() {
+// 	// Int obj(10);
+// 	// string s = (string)obj;
+// 	// 
+// 	// string s = static_cast<string>(obj);
+// 	// 
+// 	// cout << s << endl;
+// }
+
+
+
+
+
+
+
+
+
+/*
+class Employee {
+public:
+	int id = 0;
+	Employee() = default;
+	Employee(int id) : id(id) {};
+
+	int getId() { return id; }
+};
+
+class Teacher : private Employee {
+public:
+	Teacher(int id) : Employee(id) {};
+	string method1() { return "Idman saglamliqdi"; }
+	string method2() { return "Maskavi tax"; }
+};
+
+
+int main()
+{
+	Teacher t(10);
+	Employee e = static_cast<Employee>(t);
+
+
+	// Teacher t2 = static_cast<Teacher>(e); // invalid
+	// Teacher& t4 = static_cast<Teacher&>(e);
+
+
+	// Teacher* t3 = static_cast<Teacher*>(&e);
+	// Teacher* t5 = (Teacher*)&e;
+
+
+	// cout << t3->getId() << endl;
+	// cout << t5->getId() << endl;
+}
+*/
+
+
+
+
+
+
+
+
+
+
+// // dynamic_cast
+//  
+//  class ButtonBase {
+//  public:
+// 	virtual void Click() { cout << "ButtonBase Click\n"; }
+//  
+//  	virtual ~ButtonBase() = 0 {};
+//  };
+//  
+//  class Button : public ButtonBase {
+//  public:
+//  	void Click() override { cout << "Button Click\n"; }
+//  };
+//  
+//  class CheckBox : public ButtonBase {
+//  public:
+//  	void Click() override { cout << "CheckBox Click\n"; }
+//  };
+//  
+//  class RadioButton : public ButtonBase {
+//  public:
+//  	void Click() override { cout << "RadioButton Click\n"; }
+//  };
+//  
+//  
+//  
+//  // dynamic_cast
+//  
+//  int main()
+//  {
+// 	 ButtonBase** buttons = new ButtonBase * []
+// 	 {
+// 		 new Button(),
+// 			 new CheckBox(),
+// 			 new RadioButton(),
+// 			 new CheckBox(),
+// 			 new Button(),
+// 			 new CheckBox(),
+// 			 new RadioButton()
+// 	 };
+// 
+// 	 int n = 7;
+// 
+// 
+// 	 for (size_t i = 0; i < n; i++)
+// 		 if(dynamic_cast<CheckBox*>(buttons[i]) != NULL)
+// 			buttons[i]->Click();
+//  }
+//  
+// 
+// // polymorphic class - non polymorphic class
+
+
+
+
+
+
+
+
+
+ // const_cast
+
+
+// void show(int*& ptr) {
+// 	cout << *ptr << endl;
+// }
+// 
+// 
+// int main() {
+// 	const int number = 10;
+// 	const int* ptr = &number;
+// 	
+// 	// *ptr = 100;
+// 
+// 	show(const_cast<int*&>(ptr));
+// 	cout << *ptr << endl;
+// 
+// 	// int* ptrNew = const_cast<int*>(ptr);
+// 	// *ptrNew = 100;
+// 	// 
+// 	// 
+// 	// // Undefined behavior
+// 	// cout << number << endl;
+// 	// cout << *ptr << endl;
+// 	// cout << *ptrNew << endl;
+// }
+
+
+
+
+/*
+class Apple {
+public:
+	int value;
+
+	Apple(int v) : value(v) {}
+
+	void show() const {
+		const_cast<Apple*>(this)->value = 100;
+		cout << this->value << endl;
+	}
+};
+
+
+
+void main() {
+	Apple a(10);
+	a.show();
+	cout << a.value << endl;
+}
+*/
+
+
+
+
+
+
+
+
+// reinterpret_cast
+
+struct A 
+{
+    double b1 = 1.5;
+    int b2 = 220000000;
+    bool b3 = true;
+    short b4 = 32500;
+    bool b5 = false;
+    double b6 = 543.12;
+};
+
+
+void main() {
+	A a;
+
+	double* b1 = reinterpret_cast<double*>(&a);
+	cout << *b1 << endl;
+	b1++;
+
+
+	
+	int* b2 = reinterpret_cast<int*>(b1);
+	cout << *b2 << endl;
+	b2++;
+
+	bool* b3 = (bool*)b2;
+	cout << *b3 << endl;
+	b3++;
+	b3++;
+
+
+	short* b4 = (short*)b3;
+	cout << *b4 << endl;
+	b4++;
+	
+
+	b3 = (bool*)b4;
+	cout << *b3 << endl;
+	//b3+=8;
+
+
+	b1 += 2;
+	cout << *b1 << endl;
+}#include <iostream>
+#include <string>
+//#include <typeinfo>
+
+
+
+using namespace std;
+
+
+
+//// Type Conversion
+// 1) implicit (qeyri-ashkar)
+// 2) explicit (ashkar) => (typecast)
+
+
+//void main() {
+//	// auto& type1 = typeid(1 + 1.5);
+//	// const type_info& type2 = typeid(1 + 1.5);
+//	// 
+//	// cout << type1.name() << endl;
+//	// cout << type2.name() << endl;
+//}
+
+
+
+
+
+
+
+
+//// Type Conversion Operators in C++
+// static_cast
+// dynamic_cast
+// const_cast
+// reinterpret_cast
+
+
+
+
+// bit field
+
+
+
+
+//class A{
+//    double b1;
+//    int b2;
+//    bool b3;
+//    short b4;
+//    bool b5;
+//    double b6;
+//};
+
+
+
+
+
+
+
+
+
+
+ // class Employee {
+ // public:
+ // 	int id = 0;
+ //    Employee() {
+ //        cout << "default Employee\n";
+ //    };
+ // 	Employee(int id) : id(id) {
+ //        cout << "param Employee\n";
+ //    };
+ // 
+ // 
+ // 	int getId() { return id; }
+ // };
+ // 
+ // 
+ // class Police : public Employee {
+ // public:
+ // 	Police(int id) : Employee(id) {};
+ // 	int getValue() { return id * 100; }
+ // };
+ // 
+ // 
+ // class Teacher : public Employee {
+ // public:
+ // 	Teacher(int id) : Employee(id) {};
+ // 	string method1() { return "Idman saglamliqdi"; }
+ // 	string method2() { return "Maskavi tax"; }
+ // };
+ // 
+ // 
+ // int main()
+ // {
+ // 	// Police p(2);
+ // 	// Teacher t(3);
+ //    // 
+ //    // 
+ // 	// Employee e = p; // (New Employee)
+ // 	// // cout << e.getId() << endl;
+ //    // 
+ // 	// // Police downCast = (Police)e; // invalid
+ // 
+ // 
+ // 
+ // 
+ // 
+ // 	// Pointer, Reference
+ // 	
+ // 	// Employee* ePtr = &p;
+ //    // cout << ePtr->getId() << endl;
+ //    // Police* p1 = (Police*)ePtr;
+ //    // cout << p1->getId() << endl;
+ //    // cout << p1->getValue() << endl;
+ // 
+ // 
+ // 
+ // 
+ //    // Employee& ePtr = p;
+ // 	// Police& downCast = (Police&)(ePtr);
+ // 	// cout << downCast.getValue() << endl;
+ // 
+ // }
+
+
+
+
+
+
+// class A{};
+// 
+// int main() {
+// 	// static_cast - compile cast
+// 
+// 	A a;
+// 	// char* symbol1 = (char*)&a;
+// 	// char* symbol2 = static_cast<char*>(&a); // invalid
+// 
+// 
+// 
+// 	// float f = 12.5f;
+// 	// int number = static_cast<int>(f);
+// 	// cout << number << endl;
+// 
+// 
+// 
+// 	// char s = 'A';
+// 	// int* ptr1 = static_cast<int*>(&s);
+// 	// int* ptr2 =(int*)(&s);
+// 
+// }
+
+
+
+
+// class Int {
+// 	int x;
+// 
+// public:
+// 	Int(int x) : x(x) {}
+// 
+// 	explicit operator string() {
+// 		return to_string(x);
+// 	}
+// };
+// 
+// 
+// int main() {
+// 	// Int obj(10);
+// 	// string s = (string)obj;
+// 	// 
+// 	// string s = static_cast<string>(obj);
+// 	// 
+// 	// cout << s << endl;
+// }
+
+
+
+
+
+
+
+
+
+/*
+class Employee {
+public:
+	int id = 0;
+	Employee() = default;
+	Employee(int id) : id(id) {};
+
+	int getId() { return id; }
+};
+
+class Teacher : private Employee {
+public:
+	Teacher(int id) : Employee(id) {};
+	string method1() { return "Idman saglamliqdi"; }
+	string method2() { return "Maskavi tax"; }
+};
+
+
+int main()
+{
+	Teacher t(10);
+	Employee e = static_cast<Employee>(t);
+
+
+	// Teacher t2 = static_cast<Teacher>(e); // invalid
+	// Teacher& t4 = static_cast<Teacher&>(e);
+
+
+	// Teacher* t3 = static_cast<Teacher*>(&e);
+	// Teacher* t5 = (Teacher*)&e;
+
+
+	// cout << t3->getId() << endl;
+	// cout << t5->getId() << endl;
+}
+*/
+
+
+
+
+
+
+
+
+
+
+// // dynamic_cast
+//  
+//  class ButtonBase {
+//  public:
+// 	virtual void Click() { cout << "ButtonBase Click\n"; }
+//  
+//  	virtual ~ButtonBase() = 0 {};
+//  };
+//  
+//  class Button : public ButtonBase {
+//  public:
+//  	void Click() override { cout << "Button Click\n"; }
+//  };
+//  
+//  class CheckBox : public ButtonBase {
+//  public:
+//  	void Click() override { cout << "CheckBox Click\n"; }
+//  };
+//  
+//  class RadioButton : public ButtonBase {
+//  public:
+//  	void Click() override { cout << "RadioButton Click\n"; }
+//  };
+//  
+//  
+//  
+//  // dynamic_cast
+//  
+//  int main()
+//  {
+// 	 ButtonBase** buttons = new ButtonBase * []
+// 	 {
+// 		 new Button(),
+// 			 new CheckBox(),
+// 			 new RadioButton(),
+// 			 new CheckBox(),
+// 			 new Button(),
+// 			 new CheckBox(),
+// 			 new RadioButton()
+// 	 };
+// 
+// 	 int n = 7;
+// 
+// 
+// 	 for (size_t i = 0; i < n; i++)
+// 		 if(dynamic_cast<CheckBox*>(buttons[i]) != NULL)
+// 			buttons[i]->Click();
+//  }
+//  
+// 
+// // polymorphic class - non polymorphic class
+
+
+
+
+
+
+
+
+
+ // const_cast
+
+
+// void show(int*& ptr) {
+// 	cout << *ptr << endl;
+// }
+// 
+// 
+// int main() {
+// 	const int number = 10;
+// 	const int* ptr = &number;
+// 	
+// 	// *ptr = 100;
+// 
+// 	show(const_cast<int*&>(ptr));
+// 	cout << *ptr << endl;
+// 
+// 	// int* ptrNew = const_cast<int*>(ptr);
+// 	// *ptrNew = 100;
+// 	// 
+// 	// 
+// 	// // Undefined behavior
+// 	// cout << number << endl;
+// 	// cout << *ptr << endl;
+// 	// cout << *ptrNew << endl;
+// }
+
+
+
+
+/*
+class Apple {
+public:
+	int value;
+
+	Apple(int v) : value(v) {}
+
+	void show() const {
+		const_cast<Apple*>(this)->value = 100;
+		cout << this->value << endl;
+	}
+};
+
+
+
+void main() {
+	Apple a(10);
+	a.show();
+	cout << a.value << endl;
+}
+*/
+
+
+
+
+
+
+
+
+// reinterpret_cast
+
+struct A 
+{
+    double b1 = 1.5;
+    int b2 = 220000000;
+    bool b3 = true;
+    short b4 = 32500;
+    bool b5 = false;
+    double b6 = 543.12;
+};
+
+
+void main() {
+	A a;
+
+	double* b1 = reinterpret_cast<double*>(&a);
+	cout << *b1 << endl;
+	b1++;
+
+
+	
+	int* b2 = reinterpret_cast<int*>(b1);
+	cout << *b2 << endl;
+	b2++;
+
+	bool* b3 = (bool*)b2;
+	cout << *b3 << endl;
+	b3++;
+	b3++;
+
+
+	short* b4 = (short*)b3;
+	cout << *b4 << endl;
+	b4++;
+	
+
+	b3 = (bool*)b4;
+	cout << *b3 << endl;
+	//b3+=8;
+
+
+	b1 += 2;
+	cout << *b1 << endl;
+}

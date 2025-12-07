@@ -1,0 +1,75 @@
+#include <iostream>
+using namespace std;
+//  Constructor  => Object yaranan anda aftomatik olaraq ishleyen funksiya-dir
+
+// 1. Default Constructor       
+// 2. Constructor with params   
+// 3. Copy Constructor
+// 4. Move Constructor
+
+
+class Person
+{
+public:
+
+	char* name;
+	char* surname;
+	int age;
+
+
+	Person()
+	{
+		cout << "Object yarandi" << endl;
+		name = nullptr;
+		surname = nullptr;
+		age = 0;
+	}
+
+
+	Person(const char* _name,const char* _surname, int _age)
+	{
+	
+		int len = strlen(_name);
+		name = new char[len+1];
+		for (size_t i = 0; i < len; i++)
+			name[i] = _name[i];
+		name[len] = '\0';
+
+
+
+		int _len = strlen(_surname);
+		surname = new char[_len + 1];
+		for (size_t i = 0; i < _len; i++)
+			surname[i] = _surname[i];
+		surname[_len] = '\0';
+
+
+
+		age = _age;
+	}
+
+
+	void print()
+	{
+		cout << "Surname: " << surname << endl
+			<< "Name: " << name << endl
+			<< "Age: " << age << endl;
+	}
+
+};
+
+
+
+int main()
+{
+	//Person p2; // Default constructor
+
+	//p2.print();
+
+	char* n = new char[] {"Orxan"};
+
+	Person p1(n, "Quluzade",  8);
+
+	delete[] n;
+	p1.print();
+}

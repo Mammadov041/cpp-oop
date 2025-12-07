@@ -1,0 +1,120 @@
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+/*
+	1. Abstruction
+	2. Early Binding and Late Binding
+	3. Virtual Destructor
+*/
+// -----------------------------------------------
+// Abstraction  =>  (object-i yaradila bilmeyen class) Mucerred
+		// Class-in muttleq en azi birdene "pure virtual method" -u olmalidir
+
+
+// Qeyd: Adi virtual- methodlar  istesek overried ede bilerik istesen etmeye bilerik
+// pure virtual- methodlar ise mutleq overried edilmelidir derived  class-a
+		// Qeyd: Eyer pure virtual method overried edilmese  aftomatiq bizim Derived class-imizda Abstract class sayilacaq ve onunda objectini yaratmaq mumkun olmayacaq
+
+
+//// Abstract method
+//class Person
+//{
+//public:
+//	string name;
+//	string surname;
+//	Person(string name, string surname)
+//		:name(name), surname(surname)
+//	{}
+//
+//	//pure virtual method
+//	virtual void Foo() = 0
+//	{
+//		cout << "Hakuna Matata" << endl;
+//	}
+//
+//	//pure virtual method => istesek body yazariq istesek yazmariq
+//	virtual void Doo() = 0;
+//
+//
+//	virtual void Show()
+//	{
+//		cout << "Person" << endl;
+//	}
+//
+//};
+//
+//class Student :public Person
+//{
+//public:
+//	int age;
+//	Student(string name, string surname, int age)
+//		:Person(name, surname), age(age) {}
+//
+//	void Doo() override
+//	{
+//
+//	}
+//
+//	void Foo() override
+//	{
+//
+//	}
+//	
+//};
+
+// ----------------------------------------------
+// Abstract method
+class Person
+{
+public:
+	string name;
+	string surname;
+	Person(string name, string surname)
+		:name(name), surname(surname)
+	{}
+
+	virtual void Show()
+	{
+		cout << "Person" << endl;
+	}
+
+	//pure virtual Destructor
+	virtual ~Person() = 0
+	{}
+};
+
+class Student :public Person
+{
+public:
+	int age;
+	Student(string name, string surname, int age)
+		:Person(name, surname), age(age) {}
+};
+
+
+
+/*
+	Shape clas-i yaradirsiniz (Abstruct) (virtual) (pure virtual)
+		circle
+		Square
+		Triangle
+
+		Butun encapsulation princips riayet edilmeldir
+		sahe hesablayan 
+		perimetr hesablayan
+		uzunluq hesablayan
+*/
+
+
+
+
+
+
+void main()
+{
+	//Person p1("Cavid", "Atamoghlanov");
+	Student p1("Cavid", "Atamoghlanov", 15);
+
+}

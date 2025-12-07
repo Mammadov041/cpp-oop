@@ -1,0 +1,62 @@
+#include <iostream>
+using namespace std;
+
+// Access Modifers
+// 1. public       => Heryerde elcatandir.
+// 2. private      => Ancaq ve Ancaq Class-in oz daxilinde istifade edile biler.
+// 3. protected    => Class-in oz daxilinde ve Toremesinde istifade edile bilir. lakin Object uzerinden el catan deyil
+
+
+// Member => class-daxilinde ki butun field ve methodlar
+	// Field  => class-daxilinde ki variables
+	// Method => class-daxilinde ki  functions
+class Person
+{
+public:
+	// Field
+	char* name;
+	char* surname;
+	int age;
+
+
+	// Method
+	void print()
+	{
+		cout << "Surname: " << surname << endl
+			<< "Name: " << name << endl
+			<< "Age: " << age << endl;
+	}
+	
+};
+
+
+
+int main()
+{
+	// Object
+	//Person p1;
+	
+	// Object array
+	//Person arr[10];
+	 
+	// Pointer              Object
+	// Person* p2 = new Person();
+
+	Person p1;
+	p1.name = new char[]{ "Ruslan" };
+	p1.surname = new char[]{ "Qurbanov" };
+	p1.age = 15;
+
+	p1.print();
+
+
+
+
+
+	Person p2;
+	p2.name = new char[] { "Ibrahim" };
+	p2.surname = new char[] { "Alizade" };
+	p2.age = 15;
+
+	p2.print();
+}

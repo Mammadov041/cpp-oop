@@ -1,0 +1,71 @@
+#include <iostream>
+#include<cassert>
+using namespace std;
+
+
+class Circle {
+private:
+	double radius;
+public:
+	const double PI = 3.14;
+
+	Circle()
+	{
+		radius = 1;
+	}
+
+	Circle(int radius)
+	{
+		SetRadius(radius);
+	}
+
+	void SetRadius(int radius)
+	{
+		if (radius >= 1 && radius <= 50)
+		{
+			this->radius = radius;
+			return;
+		}
+		assert(!"Radius dogru deyil");
+	}
+
+	double GetRadius()
+	{
+		return this->radius;
+	}
+
+	double Area()
+	{
+		return this->PI * this->GetRadius() * this->radius;
+	}
+
+	double Lenght()
+	{
+		return 2 * this->PI * this->radius;
+	}
+
+
+	void print()
+	{
+		cout << "Radius :" << this->radius << endl
+			<< "Area: " << this->Area() << endl
+			<< "Lenght: " << this->Lenght() << endl;
+	}
+
+
+};
+
+
+
+int main()
+{
+
+	Circle c1;
+	c1.print();
+
+
+	Circle c2(25);
+	c2.print();
+
+
+}

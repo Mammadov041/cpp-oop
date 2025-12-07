@@ -1,0 +1,167 @@
+
+
+#include <iostream>
+#include<cassert>
+using namespace std;
+///// EXAMPLE
+
+/////  Access modifiers in Inheritance
+//
+//class A
+//{
+//private:
+//    int a; // private => class-in ancaq oz daxilinde elcatandir
+//public:
+//    int b; // Heryerden elcatandir
+//protected: // class daxilinde ve toremedaxilinde elcatandir-lakin object uzerinden elcatan deyil
+//    int d;
+//};
+//
+//
+//class B :private A
+//{
+//private:
+//    int c;
+//   
+//public:
+//    int z;
+//};
+//----------------------------------------------------------------------
+/*
+		//fieldler private edilmeli ve get set methdolari yazilmalidir
+	Animal Classi olmalidir => name, gender,  voice(method)
+		Dog => GozRengi
+		Cat => Dirnaq
+*/
+
+class Animal
+{
+private:
+	string _name;
+	string _gender;
+public:
+
+	Animal() = default;
+	Animal(string name, string gender)
+	{
+		SetName(name);
+		SetGender(gender);
+	}
+
+	void SetName(string name)
+	{
+		if (name.length() >= 3)
+		{
+			_name = name;
+			return;
+		}
+		assert(!"Daxil edilen Ad yanlishdir");
+	}
+	void SetGender(string gender)
+	{
+		if (gender == "Male" || gender == "Famale")
+		{
+			_gender = gender;
+			return;
+		}
+		assert(!"Daxil edilen gender yanlishdir");
+	}
+
+	void Speak()
+	{
+		cout << "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" << endl;
+	}
+
+	string GetName() { return _name; }
+	string GetGender() { return _gender; }
+};
+
+class Dog : public Animal
+{
+private:
+	string _gozRengi;
+public:
+	Dog() = default;
+	Dog(string name, string gender, string gozRengi)
+		:Animal(name, gender)
+	{
+		SetColor(gozRengi);
+	}
+
+	void Speak()
+	{
+		cout << "Hav Hav Hav" << endl;
+	}
+
+	void SetColor(string gozrengi)
+	{
+		_gozRengi = gozrengi;
+	}
+	string GetColor() { return _gozRengi; }
+};
+
+class Cat : public Animal
+{
+private:
+	string _DirnaqRengi;
+public:
+	Cat() = default;
+	Cat(string name, string gender, string dirnaqRengi)
+		:Animal(name, gender)
+	{
+		SetDirnaqColor(dirnaqRengi);
+	}
+
+	void Speak()
+	{
+		cout << "Miau Miau Miau" << endl;
+	}
+
+	void SetDirnaqColor(string dirnaqRengi)
+	{
+		_DirnaqRengi = dirnaqRengi;
+	}
+	string GetDirnaqColor() { return _DirnaqRengi; }
+};
+
+
+
+int main()
+{
+	// Base classin pointerinde derived class-in objectinin adresini saxlaya bilerik
+	// Referenci adi altindada salamaq olur
+
+
+
+	Dog* ptr = new Dog("Lunay", "Famale", "Red");
+
+	Animal* ptr_2 = new Dog("Lunay", "Famale", "Red");
+	ptr_2->Speak();
+
+	((Dog*)ptr_2)->Speak();
+
+
+	Animal** list = new Animal * [10];
+	list[0] = new Dog("Lunay", "Famale", "Red");
+	list[1] = new Cat("Lucy", "Famale", "Blue");
+
+
+	/*
+	Bir funksiya yazin ki Ona dog versem dogu cet versem cati liste elave etsin.
+		Listin dolub dolmadiqini ve s. yoxlayin
+	
+	
+	*/
+
+
+	//Dog d1("Mestan", "Male", "Blue");
+	//Animal& a = d1;
+
+
+
+	//Dog d1("Mestan", "Male", "Blue");
+	//d1.Speak();
+
+	//Cat c1("Lucy", "Famale", "Blue");
+	//c1.Speak();
+}

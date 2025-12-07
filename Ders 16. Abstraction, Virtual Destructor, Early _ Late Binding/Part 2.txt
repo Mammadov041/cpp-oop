@@ -1,0 +1,75 @@
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+/*
+    1. Abstruction
+    2. Early Binding and Late Binding
+    3. Virtual Destructor
+*/
+// -----------------------------------------------
+//  2. Early Binding && Late Binding
+            // 1. Early Polymorphsm          &&   Late Polymorphsm
+            // 2. Static Polymorphsm         &&   Dynamic Polymorphsm
+            // 3. Compiler time Polymorphsm  &&   Run Time Polymorphsm
+
+
+
+//// 3. Compiler time Polymorphsm
+//void foo(int a, int b) {}
+//void foo(double a, double b) {}
+//void foo(int a, float b) {}
+//
+//
+//
+//int main()
+//{
+//    
+//    foo(10, 15.36f);
+//
+//}
+
+
+
+
+class Animal
+{
+protected:
+	string name;
+	Animal(string n) : name(n) {}
+public:
+	string getName() { return name; }
+	virtual void sound() { cout << "???????????????\n"; }
+};
+
+
+class Dog :public Animal
+{
+public:
+	Dog(string n) :Animal(n) {}
+	void sound() override { cout << "How How How \n"; }
+};
+class Cat :public Animal
+{
+public:
+	Cat(string n) :Animal(n) {}
+	void sound() override { cout << "Meouwwww \n"; }
+};
+
+
+void main()
+{
+	vector<Animal* >animals;
+	animals.push_back(new Dog("Mestan"));
+	animals.push_back(new Cat("Lucy"));
+	animals.push_back(new Cat("Alabas"));
+	animals.push_back(new Dog("Toplan"));
+
+
+	for (size_t i = 0; i < animals.size(); i++)
+	{
+		animals[i]->sound();
+	}
+
+}

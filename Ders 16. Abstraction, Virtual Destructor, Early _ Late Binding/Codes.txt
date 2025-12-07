@@ -1,0 +1,76 @@
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+
+
+// TASK 1
+// Figure  classi olsun (double area  fieldi olsun) sahe. perimetir. uzunluq  methodlari olsun
+// circle  square   classi toredin
+class Shape
+{
+public:
+	double area=0;
+	string name;
+
+	virtual int sahe() = 0;
+	virtual int perimetir() { return 0; }
+	virtual int uzunluq() { return 0; }
+
+
+	virtual ~Shape() = 0 {}
+};
+
+
+class Circle : public Shape
+{
+public:
+	const double PI = 3.14;
+	double radius;
+	Circle(double r) : radius(r)
+	{
+		area = PI * radius * radius;
+	}
+
+	int sahe() override
+	{
+		return area;
+	}
+
+	int uzunluq()override
+	{
+		return 2 * PI * radius;
+	}
+
+};
+class Square : public Shape
+{
+public:
+
+	int side;
+	Square(int s) :side(s) {
+		area = side * side;
+	}
+
+	int sahe() override
+	{
+		return area;
+	}
+
+	int perimetir()override
+	{
+		return 4 * side;
+	}
+
+};
+
+
+
+void main()
+{
+
+	
+
+}

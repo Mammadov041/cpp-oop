@@ -1,0 +1,92 @@
+#include <iostream>
+//using namespace std;
+//
+//class Some {};
+//
+//void exampleException(int item)
+//{
+//    switch (item)
+//    {
+//    case 1:
+//        throw 12352;
+//    case 2:
+//        throw 135.36;
+//    case 3:
+//        throw 15U;
+//    case 4:
+//        throw 'A';
+//    case 5:
+//        throw "Ruslan";
+//    case 6:
+//        throw Some();
+//    default:
+//        throw exception("Error atdim bile bile");
+//    }
+//}
+//
+//
+//int main()
+//{
+//
+//    /*
+//        * Exception and Exceptions Handling
+//            1. Programin ozu terefinden atilan errorlar 
+//            2. Programist terefinden atilan error
+//
+//        Exceptions Handling => RUN TIME zamani cixa bilecek errorlari handl etmekdir
+//
+//        Key Words
+//            try       =>  Error olan yerde compiler saxlayir ve catch-e yonlendirir
+//            catch     =>  Error olduqda ishleyir ve compile burani icra edir
+//            throw     => Bile Bile error atmaq ucun istifade edilir
+//            finally
+//
+//
+//            noexcept
+//            inner Exception (rethrow)    
+//    */
+//
+//    ////  1. Programin ozu terefinden atilan errorlar 
+//    //int num_1;
+//    //int num_2;
+//    //cout << "Enter num 1: ";
+//    //cin >> num_1;
+//    //cout << "Enter num 2: ";
+//    //cin >> num_2;
+//
+//    //cout << "Netice: " << num_1 / num_2 << endl;
+//
+//    ////2. Programist terefinden atilan error
+//
+//    //cout << "Hakuna Matata" << endl;
+//    //throw "asdas";
+//    //cout << "Erorr oldu" << endl;
+//
+//
+//    // Exceptions Handling
+//    try
+//    {
+//        cout << "Hakuna Matata" << endl;
+//        exampleException(100);
+//        cout << "Endl" << endl;
+//    }
+//    catch (int ex)
+//    {
+//        cout << ex << endl;
+//        cout << "int error oldu" << endl;
+//    }
+//    catch (double)
+//    {
+//        cout << "Double error oldu" << endl;
+//    }
+//    catch (exception ex)
+//    {
+//        cout << ex.what() << endl;
+//        cout << "Exception error oldu" << endl;
+//    }
+//    catch (...)
+//    {
+//        cout << "Umumi nese error var" << endl;
+//    }
+//    
+//}

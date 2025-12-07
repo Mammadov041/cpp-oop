@@ -1,0 +1,60 @@
+#include <iostream>
+#include<cassert>
+using namespace std;
+
+
+/*
+	1. Polymorphsm
+	2. Virtual method
+	3. upCasting, downCasting
+	4. final (seald class)
+*/
+// ---------------------------------------------
+// 4. final (seald class)  => final class,  final method
+	// Final method  => Overried edilen methodu qirir ve novbeti toremelerde overried edilmesine caze vermir
+	// final class => base class- ola bilmir
+class Base 
+{
+protected:
+	int value;
+	Base(int v) : value(v) { cout << "Base  Constructor" << endl; }
+public:
+
+	virtual string GetName() { return "Base"; }
+	int GetNumber() { return value; }
+};
+
+class Derived final: public Base
+{
+public:
+	Derived(int v) : Base(v) { cout << "Derived Constructor" << endl; }
+
+	string GetName() final { return "Derived"; }
+	int GetNumber() { return value + 2; }
+
+	void Foo() { cout << "Derived Foo" << endl; }
+
+};
+
+
+class Some : public Derived
+{
+public:
+	Some(int v) : Derived(v) { cout << "Derived Constructor" << endl; }
+	// string GetName() { return "Some"; }
+	int GetNumber() { return value + 20; }
+
+	void DOO() {}
+};
+
+
+
+
+
+int main()
+{
+	Some s(10);
+	s.GetName();
+
+
+}
